@@ -6,10 +6,12 @@ export const rules = {
   countdown: 3,
   correct: 1,
   skip: 0,
-  sensitivity: { Low: 45, Normal: 35, High: 25 },
-  neutral: 15,
-  hold: 150,
-  cooldown: 500,
+  sensitivity: { Low: 22, Normal: 15, High: 11 },
+  neutral: 7,
+  hold: 120,
+  handoff: 7000,
+  calibration: 1500,
+  cooldown: 600,
   feedback: 400,
 };
 export const total = rules.size * rules.rounds;
@@ -117,7 +119,6 @@ type State = typeof initial;
 type Action =
   | { type: "start"; deck: Movie[]; seconds: number; motion: boolean }
   | { type: "go"; phase: Phase }
-  | { type: "next" }
   | { type: "enableMotion" }
   | { type: "touch" }
   | {
@@ -140,13 +141,23 @@ export function reducer(s: State, a: Action): State {
       motion: a.motion,
       phase: "calibration",
     };
-  if (a.type === "next")
-    return { ...s, round: s.round + 1, phase: "calibration", left: 0 };
   if (a.type === "enableMotion") return { ...s, motion: true };
   if (a.type === "touch") return { ...s, motion: false };
+  if (s.phase === "handoff") {
+    if (a.now < s.until || (s.motion ? a.type !== "ready" : a.type !== "tick"))
+      return s;
+    return {
+      ...s,
+      phase: "playing",
+      round: s.round + 1,
+      left: 0,
+      deadline: a.now + s.duration,
+    };
+  }
   const end = s.round * rules.size;
   const finish = (): State => ({
     ...s,
+    until: a.now + rules.handoff,
     phase: s.round === rules.rounds ? "finalResults" : "handoff",
     answers: s.answers.concat(
       Array(end - s.answers.length).fill("Unattempted"),
