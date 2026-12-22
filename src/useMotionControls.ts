@@ -21,6 +21,7 @@ export function gravityPitch(x: number, y: number, z: number) {
   return (Math.atan2(-z, Math.hypot(x, y)) * 180) / Math.PI;
 }
 export class Gesture {
+  constructor(private threshold = rules.sensitivity.Normal) {}
   state = "WAIT_FOR_NEUTRAL";
   since = 0;
   sign = 0;
@@ -37,7 +38,7 @@ export class Gesture {
     }
     if (this.state === "WAIT_FOR_NEUTRAL" || t - this.last < rules.cooldown)
       return;
-    if (Math.abs(x) < rules.threshold) {
+    if (Math.abs(x) < this.threshold) {
       this.state = "READY";
       return;
     }
@@ -76,14 +77,16 @@ export function useMotionControls(
   active: boolean,
   practice: boolean,
   reverse: boolean,
+  threshold: number,
+  calibrated: () => void,
   answer: (v: "Correct" | "Skipped") => void,
   pause: () => void,
 ) {
   const [status, set] = useState("Hold still");
   const base = useRef<number | undefined>(undefined);
   const source = useRef<"orientation" | "gravity" | null>(null);
-  const callbacks = useRef({ answer, pause });
-  callbacks.current = { answer, pause };
+  const callbacks = useRef({ answer, pause, calibrated });
+  callbacks.current = { answer, pause, calibrated };
   useEffect(() => {
     if (!active) return;
     let lastStatus = "";
@@ -93,7 +96,7 @@ export function useMotionControls(
         set(value);
       }
     }
-    let gesture = new Gesture(),
+    let gesture = new Gesture(threshold),
       smooth: number | undefined,
       last = 0,
       start = 0,
@@ -110,7 +113,7 @@ export function useMotionControls(
       base.current = smooth = undefined;
       start = last = 0;
       opened = performance.now();
-      gesture = new Gesture();
+      gesture = new Gesture(threshold);
       report("Hold still");
     };
     if (practice) reset();
@@ -167,6 +170,7 @@ export function useMotionControls(
           return;
         }
         base.current = sum / samples;
+        callbacks.current.calibrated();
       }
       const delta = wrap(smooth - base.current) * (reverse ? -1 : 1);
       const v = gesture.feed(delta, t);
@@ -209,6 +213,6 @@ export function useMotionControls(
       window.removeEventListener("orientationchange", reset);
       screen.orientation?.removeEventListener("change", reset);
     };
-  }, [active, practice, reverse]);
+  }, [active, practice, reverse, threshold]);
   return status;
 }

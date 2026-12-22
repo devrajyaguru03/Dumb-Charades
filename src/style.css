@@ -400,6 +400,7 @@ strong {
   inset: 0;
   height: 100vh;
   height: 100dvh;
+  max-height: var(--visible-height, 100dvh);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -417,21 +418,19 @@ header {
   font-weight: 700;
   font-size: clamp(13px, 2.2vw, 24px);
 }
-header span {
+header .icon {
   margin-left: auto;
-  color: var(--warning);
 }
 header b {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: min(6vw, 9dvh);
+  font-size: clamp(22px, min(6vw, 9dvh), 54px);
   font-variant-numeric: tabular-nums;
 }
 .warn {
   color: var(--danger);
   animation: pop 0.9s infinite alternate;
-  translate: -50%;
 }
 .movie {
   margin: auto;
@@ -542,9 +541,6 @@ em {
   }
 }
 @media (max-height: 410px) {
-  .movie small {
-    display: none;
-  }
   .movie h2 {
     margin: 4px auto;
   }
@@ -559,14 +555,6 @@ em {
     line-height: 1.1;
   }
 }
-@media (max-width: 480px) {
-  header b {
-    left: 43%;
-  }
-  header {
-    gap: 5px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -578,10 +566,12 @@ em {
   transition: none !important;
 }
 .movie {
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-height: 0;
 }
 .movie h2 {
   overflow-wrap: normal;
+  margin-bottom: max(10px, 0.23em);
 }
 @media (max-height: 480px) {
   main:has(strong) img {
@@ -601,9 +591,6 @@ em {
   }
   .movie label {
     font-size: 11px;
-  }
-  .board {
-    padding-block: 4px;
   }
 }
 html:fullscreen,
@@ -679,15 +666,174 @@ body:has(.board, .flash) {
   .results label,
   .results h2,
   .results .ring,
-  .results p {
+  .results .totals {
     grid-column: 1;
     margin: 4px auto;
   }
-  .results table {
+  .results details {
+    grid-column: 1/-1;
+    grid-row: 5;
+  }
+  .results .ring {
     grid-column: 2;
-    grid-row: 1/5;
+    grid-row: 1/4;
   }
   .results button {
     margin: 4px 0;
+  }
+}
+
+.setupTitle {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+}
+.setupTitle h2 {
+  font-size: clamp(23px, 6vw, 31px);
+  margin: 0;
+}
+.setup h3 {
+  font-size: 16px;
+  margin: 16px 0 8px;
+  color: #dfd7f4;
+}
+.setup .options button {
+  padding-block: 10px;
+}
+.setup .industry svg {
+  width: 28px;
+  height: 28px;
+}
+.setup footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  background: linear-gradient(transparent, #100d20 16%);
+}
+.setup footer button {
+  margin: 8px 0 12px;
+}
+details {
+  margin-top: 16px;
+  text-align: left;
+}
+summary {
+  cursor: pointer;
+  color: var(--text);
+  padding: 14px 0;
+  font-weight: 600;
+  min-height: 48px;
+  border-top: 1px solid var(--border);
+}
+.advanced > button {
+  margin: 8px 0;
+}
+.advanced .flex button {
+  font-size: 14px;
+  padding-inline: 4px;
+}
+.board header,
+.answers {
+  flex: none;
+}
+.answers {
+  display: flex;
+  gap: 12px;
+}
+.board.tilt .answers button {
+  background: none;
+  border: 0;
+  min-height: 48px;
+  font-size: clamp(15px, 4.6dvh, 23px);
+  font-weight: 600;
+  padding: 0;
+}
+.board.tilt .answers svg {
+  width: 1.15em;
+}
+.flash.yes {
+  background: #087b40;
+  color: white;
+}
+.flash.no {
+  background: #c54a09;
+  color: white;
+}
+.totals {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px auto;
+  width: 100%;
+  color: var(--text);
+  font-size: 15px;
+}
+.totals div {
+  flex: 1;
+}
+.totals b {
+  display: block;
+  color: white;
+  font-size: 26px;
+}
+.totals div:first-child b {
+  color: var(--lime);
+}
+.totals div:nth-child(2) b {
+  color: #ffac65;
+}
+.results details {
+  text-align: center;
+  margin-top: 0;
+}
+.results summary {
+  border: 0;
+  color: var(--bright);
+}
+@media (max-height: 700px) {
+  .setup {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .setup h3 {
+    margin: 10px 0 6px;
+  }
+  .setup .options button {
+    padding-block: 7px;
+  }
+  .setup details {
+    margin-top: 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .setup {
+    width: min(94vw, 860px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 18px;
+  }
+  .setupTitle,
+  .setup details {
+    grid-column: 1/-1;
+  }
+  .setup h3 {
+    display: none;
+  }
+  .setup details h3 {
+    display: block;
+  }
+  .setup .difficulty {
+    align-self: center;
+  }
+  .setup details {
+    grid-row: 4;
+    margin: 0;
+  }
+  .setup footer {
+    position: static;
+    padding: 0;
+    margin: 0;
+    background: none;
+  }
+  .setup footer button {
+    min-height: 48px;
+    margin: 3px 0;
   }
 }
