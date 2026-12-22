@@ -90,7 +90,7 @@ test("both landscape directions", () => {
 test("threshold hold, duplicates and neutral recovery", () => {
   const g = new Gesture();
   g.feed(0, 0);
-  g.feed(39, 50);
+  g.feed(34, 50);
   expect(g.feed(44, 210)).toBeUndefined();
   expect(g.feed(45, 360)).toBe("Correct");
   expect(g.feed(45, 1000)).toBeUndefined();
@@ -132,4 +132,20 @@ test("last feedback goes straight to combined results", () => {
       { type: "tick", now: hit.until },
     ).phase,
   ).toBe("finalResults");
+});
+test.each([
+  [25, 28],
+  [35, 38],
+  [45, 48],
+])("sensitivity %i requires an intentional tilt", (threshold, angle) => {
+  const gesture = new Gesture(threshold);
+  gesture.feed(0, 0);
+  gesture.feed(threshold - 1, 20);
+  expect(gesture.feed(angle, 190)).toBeUndefined();
+  expect(gesture.feed(angle, 350)).toBe("Correct");
+  expect(gesture.feed(angle, 950)).toBeUndefined();
+});
+test("feedback lasts 400ms", () => {
+  expect(reducer(hit, { type: "tick", now: 4399 }).phase).toBe("feedback");
+  expect(reducer(hit, { type: "tick", now: 4400 }).phase).toBe("playing");
 });

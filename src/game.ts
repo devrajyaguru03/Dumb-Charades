@@ -6,10 +6,11 @@ export const rules = {
   countdown: 3,
   correct: 1,
   skip: 0,
-  threshold: 40,
+  sensitivity: { Low: 45, Normal: 35, High: 25 },
   neutral: 15,
   hold: 150,
   cooldown: 500,
+  feedback: 400,
 };
 export const total = rules.size * rules.rounds;
 export const genres =
@@ -181,7 +182,7 @@ export function reducer(s: State, a: Action): State {
       ...s,
       answers: [...s.answers, a.type],
       phase: "feedback",
-      until: a.now + rules.cooldown,
+      until: a.now + rules.feedback,
     };
   return s;
 }

@@ -50,6 +50,7 @@ import { allow, useMotionControls } from "./useMotionControls";
 import "@fontsource-variable/outfit/index.css";
 import "./style.css";
 const prefs = {
+  sensitivity: "Normal" as keyof typeof rules.sensitivity,
   sound: true,
   vibration: true,
   motion: matchMedia("(pointer:coarse)").matches,
@@ -63,6 +64,8 @@ const prefs = {
 function load() {
   try {
     const p = JSON.parse(localStorage.phantom);
+    if (!Object.hasOwn(rules.sensitivity, p.sensitivity))
+      p.sensitivity = "Normal";
     if (
       ["Mixed", "Bollywood", "Hollywood"].includes(p.filters.industry) &&
       modes.includes(p.filters.mode) &&
@@ -139,13 +142,25 @@ function MovieTitle({ title }: { title: string }) {
       }
       node.style.fontSize = Math.floor(min) + "px";
     }
+    // Mobile browser bars can change the visible height during fullscreen transitions.
+    const viewport = window.visualViewport;
+    const syncHeight = () =>
+      board.style.setProperty(
+        "--visible-height",
+        (viewport?.height ?? innerHeight) + "px",
+      );
+    syncHeight();
+    viewport?.addEventListener("resize", syncHeight);
     const observer = new ResizeObserver(fit);
     observer.observe(board);
     fit();
     document.fonts.ready.then(() => {
       if (node.isConnected) fit();
     });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      viewport?.removeEventListener("resize", syncHeight);
+    };
   }, [title]);
   return <h2 ref={ref}>{title}</h2>;
 }
@@ -161,7 +176,7 @@ function App() {
     [denied, deny] = useState(false),
     [record, mark] = useState(false),
     [message, say] = useState("");
-  const [promptMotion, prompt] = useState(false);
+
   const [portrait, rotate] = useState(innerHeight > innerWidth);
   const { phase: q, answers: a, round: r, deck } = s,
     n = a.length,
@@ -180,13 +195,17 @@ function App() {
   const fullscreen = useFullscreen();
   const completed = useRef<Movie[] | null>(null);
   const pause = () => {
-    if (paused) void fullscreen.enter();
+    if (paused && !fullscreen.full) void fullscreen.enter();
     act(paused ? "resume" : "pause");
   };
   const status = useMotionControls(
     s.motion && (live || practice) && !portrait,
     practice,
     p.reverse,
+    rules.sensitivity[p.sensitivity],
+    () => {
+      if (deck.length) ready();
+    },
     act,
     () => act("pause"),
   );
@@ -213,7 +232,6 @@ function App() {
       if (
         (paused && s.motion && portrait) ||
         help ||
-        promptMotion ||
         modal ||
         !["Space", "ArrowDown", "ArrowUp"].includes(e.code) ||
         !(paused || live || feedback)
@@ -232,7 +250,7 @@ function App() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", hide);
     };
-  }, [q, help, modal, s.motion, promptMotion, portrait]);
+  }, [q, help, modal, s.motion, portrait]);
   useEffect(() => {
     if (!(count || live || feedback)) return;
     let previous = -1;
@@ -272,15 +290,13 @@ function App() {
     }
     if (final || q === "home" || q === "setup") void fullscreen.leave();
   }, [q]);
-  async function start(test = false, touch = false, approved = false) {
-    if (!test && !touch && p.motion && !approved) {
-      void fullscreen.enter();
-      prompt(true);
-      return;
-    }
-    const motion = !touch && (test || p.motion) && (await allow());
-    prompt(false);
-    deny(!touch && (test || p.motion) && !motion);
+  async function start(test = false) {
+    // Both APIs need the Start Game gesture. Request permission before
+    // fullscreen consumes transient activation, without awaiting either first.
+    const permission = test || p.motion ? allow() : null;
+    if (!test) void fullscreen.enter();
+    const motion = permission ? await permission : false;
+    deny(!!permission && !motion);
     if (test) {
       d({ type: "start", deck: [], seconds: p.duration, motion });
       return;
@@ -293,17 +309,16 @@ function App() {
       seconds: p.duration,
       motion,
     });
-    if (!motion && (touch || !p.motion)) ready(true);
+    if (!p.motion) ready(true);
   }
   function ready(touch = false) {
     if (touch) d({ type: "touch" });
     time(performance.now());
     act("ready");
-    void fullscreen.enter();
   }
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
-  }, [q, help, promptMotion]);
+  }, [q, help]);
   const back = (fn = () => go("home")) => (
     <button aria-label="Back" className="icon" onClick={fn}>
       <ArrowLeft />
@@ -323,18 +338,33 @@ function App() {
       <i />
     </button>
   );
-  const settings = modal && (
-    <dialog
-      ref={(el) => {
-        if (el && !el.open) el.showModal();
-      }}
-      onCancel={() => show(false)}
-    >
-      <h2>Settings</h2>
+  const controls = (
+    <>
+      {" "}
       {toggle("sound", "Sound effects")}
       {toggle("vibration", "Vibration")}
       {toggle("motion", "Motion controls")}
-      {toggle("reverse", "Reverse tilt direction")}
+      {p.motion && (
+        <>
+          <h3>Tilt sensitivity</h3>
+          <div className="flex gap-2">
+            {(
+              Object.keys(rules.sensitivity) as Array<
+                keyof typeof rules.sensitivity
+              >
+            ).map((sensitivity) => (
+              <button
+                key={sensitivity}
+                aria-pressed={p.sensitivity === sensitivity}
+                onClick={() => save({ ...p, sensitivity })}
+              >
+                {sensitivity} · {rules.sensitivity[sensitivity]}°
+              </button>
+            ))}
+          </div>
+          {toggle("reverse", "Reverse tilt direction")}
+        </>
+      )}
       {toggle("reduced", "Reduced animations")}
       <h3>Round duration</h3>
       <div className="flex gap-1">
@@ -348,6 +378,17 @@ function App() {
           </button>
         ))}
       </div>
+    </>
+  );
+  const settings = modal && (
+    <dialog
+      ref={(el) => {
+        if (el && !el.open) el.showModal();
+      }}
+      onCancel={() => show(false)}
+    >
+      <h2>Settings</h2>
+      {controls}
       <button
         onClick={() =>
           confirm("Clear your best score?") && save({ ...p, best: -1 })
@@ -361,36 +402,16 @@ function App() {
     </dialog>
   );
   const stats = (list: Result[]) => (
-    <p>
-      {score(list)} correct · {list.filter((x) => x === "Skipped").length}{" "}
-      skipped · {list.filter((x) => x === "Unattempted").length} unattempted
-    </p>
+    <div className="totals">
+      {(["Correct", "Skipped", "Unattempted"] as const).map((x) => (
+        <div key={x}>
+          <b>{list.filter((v) => v === x).length}</b>
+          {x === "Unattempted" ? "Missed" : x}
+        </div>
+      ))}
+    </div>
   );
   function screenUI() {
-    if (promptMotion)
-      return (
-        <section>
-          {mascot}
-          <h2>Play with tilt?</h2>
-          <p>
-            Allow motion access to detect a downward tilt for correct guesses
-            and an upward tilt to skip. Readings stay on this device. If your
-            browser asks, choose Allow.
-          </p>
-          <button className="primary" onClick={() => start(false, false, true)}>
-            Allow Motion
-          </button>
-          <button onClick={() => start(false, true)}>Use Touch Controls</button>
-          <button
-            onClick={() => {
-              prompt(false);
-              if (!paused) void fullscreen.leave();
-            }}
-          >
-            Back
-          </button>
-        </section>
-      );
     if (q === "home")
       return (
         <section className="home">
@@ -447,7 +468,6 @@ function App() {
       function options(
         key: "industry" | "difficulty" | "mode",
         labels: string[],
-        desc: string[] = [],
       ) {
         return (
           <div className={"options " + key}>
@@ -464,8 +484,11 @@ function App() {
                   onClick={() => set({ ...f, [key]: x })}
                 >
                   {key !== "difficulty" && <Icon />}
-                  {x}
-                  {desc[i] && <small>{desc[i]}</small>}
+                  {key === "mode"
+                    ? ["Acting", "Explain plot", "Mixed"][i]
+                    : x === "Random"
+                      ? "All"
+                      : x}
                 </button>
               );
             })}
@@ -474,49 +497,45 @@ function App() {
       }
       return (
         <section className="setup">
-          {back()}
-          <h2>Build Your Game</h2>
+          <div className="setupTitle">
+            {back()}
+            <h2>Choose movies</h2>
+          </div>
           <h3>Movie industry</h3>
           {options("industry", ["Bollywood", "Hollywood", "Mixed"])}
-          <h3>Genres</h3>
-          <div className="flex flex-wrap gap-2">
-            {["All Genres", ...genres].map((g, i) => {
-              const on = i ? f.genres.includes(g) : !f.genres.length;
-              return (
-                <button
-                  className="chip"
-                  key={g}
-                  aria-pressed={on}
-                  onClick={() =>
-                    set({
-                      ...f,
-                      genres: !i
-                        ? []
-                        : on
-                          ? f.genres.filter((x) => x !== g)
-                          : [...f.genres, g],
-                    })
-                  }
-                >
-                  {g}
-                </button>
-              );
-            })}
-          </div>
           <h3>Difficulty</h3>
-          {options(
-            "difficulty",
-            ["Easy", "Medium", "Hard", "Random"],
-            ["Big hits", "Fan picks", "Deep cuts", "All levels"],
-          )}
+          {options("difficulty", ["Easy", "Medium", "Hard", "Random"])}
           <h3>Game mode</h3>
-          {options("mode", modes, [
-            "Act silently",
-            "Describe without banned words",
-            "Alternate each movie",
-          ])}
-          <h3>Controls</h3>
-          {toggle("motion", "Motion controls")}
+          {options("mode", modes)}
+          <details className="advanced">
+            <summary>Advanced settings</summary>
+            <h3>Genres</h3>
+            <div className="flex flex-wrap gap-2">
+              {["All Genres", ...genres].map((g, i) => {
+                const on = i ? f.genres.includes(g) : !f.genres.length;
+                return (
+                  <button
+                    className="chip"
+                    key={g}
+                    aria-pressed={on}
+                    onClick={() =>
+                      set({
+                        ...f,
+                        genres: !i
+                          ? []
+                          : on
+                            ? f.genres.filter((x) => x !== g)
+                            : [...f.genres, g],
+                      })
+                    }
+                  >
+                    {g}
+                  </button>
+                );
+              })}
+            </div>
+            {controls}
+          </details>
           <footer>
             {error ? (
               <button onClick={() => location.reload()}>
@@ -526,7 +545,10 @@ function App() {
               "Loading movies…"
             ) : (
               <>
-                {pool.length} movies available{" "}
+                <small>
+                  {pool.length} movies · {p.duration}s per round ·{" "}
+                  {p.motion ? "Tilt" : "Touch"}
+                </small>
                 {pool.length < total ? (
                   <>
                     <p>Choose at least 30 to play.</p>
@@ -615,7 +637,7 @@ function App() {
           <p>
             {denied
               ? "Check browser permissions and HTTPS, or play with touch."
-              : "Motion senses your guesses. Tilt down for correct, up to skip, then return upright."}
+              : "Tilt down for correct, up to skip. Return upright after each tilt."}
           </p>
           {denied && (
             <button
@@ -632,18 +654,18 @@ function App() {
           {s.motion && !portrait && (
             <>
               <h2 aria-live="polite">{status}</h2>
-              <button
-                className="primary"
-                disabled={!status.startsWith("Ready")}
-                onClick={() => {
-                  if (test) {
+              {test && (
+                <button
+                  className="primary"
+                  disabled={!status.startsWith("Ready")}
+                  onClick={() => {
                     save({ ...p, motion: true });
                     go("setup");
-                  } else ready();
-                }}
-              >
-                Start Playing
-              </button>
+                  }}
+                >
+                  Done
+                </button>
+              )}
             </>
           )}
           <button
@@ -688,30 +710,24 @@ function App() {
       const m = deck[n],
         acting = f.mode === modes[0] || (f.mode === modes[2] && n % 2 === 0);
       return (
-        <div className="board">
+        <div className={s.motion ? "board tilt" : "board"}>
           <header>
             Round {r}/3
             <b className={seconds <= 10 ? "warn" : ""}>
               {String(Math.floor(seconds / 60)).padStart(2, "0")}:
               {String(seconds % 60).padStart(2, "0")}
             </b>
-            <span>
-              {(n % 10) + 1}/10　★ {points}
-            </span>
             <button aria-label="Pause" className="icon" onClick={pause}>
               <Pause />
             </button>
           </header>
           <div className="movie">
-            <label>{acting ? "Act it out" : "Explain the plot"}</label>
+            {f.mode === modes[2] && <label>{acting ? "Act" : "Explain"}</label>}
             <MovieTitle title={m.title} />
-            <small className="capitalize">
-              {m.industry} · {m.genres[0]} · {m.year}
-            </small>
-            <p>{acting ? m.actingHints.join("　•　") : m.plot}</p>
+            <p>{acting ? m.actingHints.slice(0, 2).join("  •  ") : m.plot}</p>
             {!acting && <em>Avoid saying {m.forbiddenWords.join(", ")}</em>}
           </div>
-          <div className="flex gap-3">
+          <div className="answers">
             <button className="yes" onClick={() => act("Correct")}>
               <ArrowDown />
               Correct
@@ -781,17 +797,17 @@ function App() {
     if (handoff)
       return (
         <section>
-          <label>Pass the phone</label>
-          <h2>Ready for round {r + 1}?</h2>
+          <label>Round {r + 1}</label>
+          <h2>Pass the phone</h2>
           <button
             className="primary"
             onClick={() => {
               d({ type: "next" });
               if (!s.motion) ready(true);
-              else void fullscreen.enter();
+              if (!fullscreen.full) void fullscreen.enter();
             }}
           >
-            Start Round {r + 1}
+            Ready
           </button>
         </section>
       );
@@ -841,30 +857,32 @@ function App() {
             }
           </h2>
           {stats(a)}
-          <table>
-            <caption>All rounds</caption>
-            <thead>
-              <tr>
-                <th>Round</th>
-                <th>Correct</th>
-                <th>Skipped</th>
-                <th>Unplayed</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Array.from({ length: rules.rounds }, (_, i) => {
-                const row = a.slice(i * rules.size, (i + 1) * rules.size);
-                return (
-                  <tr key={i}>
-                    <th>{i + 1}</th>
-                    <td>{score(row)}</td>
-                    <td>{row.filter((x) => x === "Skipped").length}</td>
-                    <td>{row.filter((x) => x === "Unattempted").length}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <details>
+            <summary>Round breakdown</summary>
+            <table>
+              <thead>
+                <tr>
+                  <th>Round</th>
+                  <th>Correct</th>
+                  <th>Skipped</th>
+                  <th>Unplayed</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Array.from({ length: rules.rounds }, (_, i) => {
+                  const row = a.slice(i * rules.size, (i + 1) * rules.size);
+                  return (
+                    <tr key={i}>
+                      <th>{i + 1}</th>
+                      <td>{score(row)}</td>
+                      <td>{row.filter((x) => x === "Skipped").length}</td>
+                      <td>{row.filter((x) => x === "Unattempted").length}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </details>
           <button className="primary" onClick={() => start()}>
             Play Again
           </button>
@@ -918,7 +936,7 @@ function App() {
       onClickCapture={(e) => {
         if ((e.target as HTMLElement).closest("button") && !live) cue(p, [550]);
       }}
-      key={q + String(help) + String(promptMotion)}
+      key={q + String(help)}
     >
       {screenUI()}
     </main>
