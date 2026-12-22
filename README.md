@@ -67,3 +67,19 @@ Build with `npm run build` and serve `dist/` at the root of an HTTPS site. Deplo
 - **Cloudflare Pages** — Connect the repository to a Pages project, set the same build command and output directory, and select a compatible Node version.
 
 Neither target requires a backend, database or runtime credentials.
+
+## Sharing CineFlip
+
+Use [playcineflip.vercel.app](https://playcineflip.vercel.app/) as the public link. The old Vercel hostname redirects to the same path. The two addresses have separate browser storage, so personal bests and preferences do not transfer automatically. Reinstall a Home Screen shortcut from the new address if needed.
+
+The static Open Graph and Twitter card tags in `index.html` point to `public/cineflip.png`. The 1200 × 630 preview uses the same artwork as the locally rendered score cards. To refresh the preview during development, open the local Vite app and run this in its browser console, then replace the PNG in public with the download.
+
+```js
+const { renderCard } = await import("/src/share.ts")
+const link = document.createElement("a")
+link.href = URL.createObjectURL(await renderCard())
+link.download = "cineflip.png"
+link.click()
+```
+
+Share Score sends an image and challenge text where supported, with text sharing and clipboard fallbacks. Save Score Image downloads a PNG. No player data is sent to a card generation service.

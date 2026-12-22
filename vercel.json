@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "phantom-charades.vercel.app" }],
+      "destination": "https://playcineflip.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}
