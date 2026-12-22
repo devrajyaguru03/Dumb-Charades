@@ -5,7 +5,8 @@ import {
   useEffect,
   useReducer,
 } from "react";
-import { awardFor, shareScore } from "./awards";
+import { renderCard, sendScore } from "./share";
+import { awardFor } from "./awards";
 import { createRoot } from "react-dom/client";
 import {
   Settings,
@@ -190,6 +191,20 @@ function App() {
     feedback = q === "feedback",
     handoff = q === "handoff",
     final = q === "finalResults";
+  const [card, setCard] = useState<File | null>(null);
+  useEffect(() => {
+    if (!final) return;
+    let active = true;
+    renderCard(points)
+      .then((file) => {
+        if (active) setCard(file);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      setCard(null);
+    };
+  }, [final, points]);
   const go = (phase: typeof q) => d({ type: "go", phase });
   const act = (
     type: "Correct" | "Skipped" | "pause" | "resume" | "ready" | "tick",
@@ -849,7 +864,6 @@ function App() {
         </section>
       );
     if (final) {
-      const text = shareScore(points, location.origin);
       const { title, message: tagline, look } = awardFor(points);
       return (
         <section className="results">
@@ -938,25 +952,25 @@ function App() {
           </button>
           <div className="resultActions">
             <button onClick={() => go("review")}>Review Movies</button>
-            <button
-              onClick={async () => {
-                try {
-                  if (navigator.share) return await navigator.share({ text });
-                } catch (e) {
-                  if ((e as Error).name === "AbortError") return;
-                }
-                try {
-                  await navigator.clipboard.writeText(text);
-                  say("Score copied!");
-                } catch {
-                  say(text);
-                }
-              }}
-            >
+            <button onClick={async () => say(await sendScore(points, card))}>
               <Share2 />
               Share Score
             </button>
           </div>
+          {card && (
+            <button
+              onClick={() => {
+                const url = URL.createObjectURL(card);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = card.name;
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(url), 30000);
+              }}
+            >
+              Save Score Image
+            </button>
+          )}
           {message && <p role="status">{message}</p>}
           <button onClick={() => go("setup")}>Change Settings</button>
           <button onClick={() => go("home")}>Back to Home</button>
