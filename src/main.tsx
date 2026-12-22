@@ -45,6 +45,7 @@ import {
   type Movie,
   type Result,
 } from "./game";
+import { useFullscreen } from "./fullscreen";
 import { allow, useMotionControls } from "./useMotionControls";
 import "@fontsource-variable/outfit/index.css";
 import "./style.css";
@@ -94,11 +95,13 @@ function cue(p: typeof prefs, notes: number[], buzz = 0) {
     notes.forEach((hz, i) => {
       const o = ctx.createOscillator(),
         g = ctx.createGain(),
-        t = ctx.currentTime + i * 0.1;
+        t = ctx.currentTime + i * 0.075;
+      o.type = "triangle";
       o.frequency.value = hz;
       o.connect(g).connect(ctx.destination);
-      g.gain.setValueAtTime(0.095, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.18, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.145);
       o.start(t);
       o.stop(t + 0.2);
     });
@@ -168,13 +171,18 @@ function App() {
     paused = q === "paused",
     count = q === "countdown",
     feedback = q === "feedback",
-    summary = q === "roundSummary",
+    handoff = q === "handoff",
     final = q === "finalResults";
   const go = (phase: typeof q) => d({ type: "go", phase });
   const act = (
     type: "Correct" | "Skipped" | "pause" | "resume" | "ready" | "tick",
   ) => d({ type, now: performance.now() });
-  const pause = () => act(paused ? "resume" : "pause");
+  const fullscreen = useFullscreen();
+  const completed = useRef<Movie[] | null>(null);
+  const pause = () => {
+    if (paused) void fullscreen.enter();
+    act(paused ? "resume" : "pause");
+  };
   const status = useMotionControls(
     s.motion && (live || practice) && !portrait,
     practice,
@@ -245,33 +253,33 @@ function App() {
   }, [q]);
   useEffect(() => {
     if (count) cue(p, digit ? [440] : [660, 880], 30);
-    if (live && seconds > 0 && seconds <= 10) cue(p, [320]);
+    if (live && seconds > 0 && seconds <= 10) cue(p, [1100]);
   }, [count ? digit : live && seconds <= 10 ? seconds : -1, q]);
   useEffect(() => {
-    if (feedback) cue(p, a.at(-1) === "Correct" ? [620, 930] : [350, 220], 55);
-    if (summary) {
-      cue(p, [440, 550, 660]);
-      if (r === rules.rounds) {
-        const best = points > p.best;
-        mark(best);
-        save({
-          ...p,
-          best: Math.max(points, p.best),
-          recent: deck.map((m) => m.id),
-        });
-      }
+    if (feedback)
+      cue(p, a.at(-1) === "Correct" ? [880, 1320, 1760] : [660, 330], 55);
+    if (handoff) cue(p, [660, 880]);
+    if (final && completed.current !== deck) {
+      completed.current = deck;
+      const best = points > p.best;
+      mark(best);
+      save({
+        ...p,
+        best: Math.max(points, p.best),
+        recent: deck.map((m) => m.id),
+      });
+      cue(p, best ? [660, 880, 1100, 1320, 1760] : [660, 880, 1320]);
     }
-    if (final) cue(p, record ? [440, 550, 660, 880, 1100] : [440, 660, 880]);
-    if ((summary || paused || q === "home") && document.fullscreenElement)
-      document.exitFullscreen().catch(() => {});
+    if (final || q === "home" || q === "setup") void fullscreen.leave();
   }, [q]);
   async function start(test = false, touch = false, approved = false) {
     if (!test && !touch && p.motion && !approved) {
+      void fullscreen.enter();
       prompt(true);
       return;
     }
-    prompt(false);
     const motion = !touch && (test || p.motion) && (await allow());
+    prompt(false);
     deny(!touch && (test || p.motion) && !motion);
     if (test) {
       d({ type: "start", deck: [], seconds: p.duration, motion });
@@ -291,17 +299,7 @@ function App() {
     if (touch) d({ type: "touch" });
     time(performance.now());
     act("ready");
-    if (matchMedia("(pointer:coarse)").matches)
-      document.documentElement
-        .requestFullscreen?.()
-        .then(() =>
-          (
-            screen.orientation as ScreenOrientation & {
-              lock?: (x: string) => Promise<void>;
-            }
-          ).lock?.("landscape"),
-        )
-        .catch(() => {});
+    void fullscreen.enter();
   }
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -376,13 +374,21 @@ function App() {
           <h2>Play with tilt?</h2>
           <p>
             Allow motion access to detect a downward tilt for correct guesses
-            and an upward tilt to skip. Readings stay on this device.
+            and an upward tilt to skip. Readings stay on this device. If your
+            browser asks, choose Allow.
           </p>
           <button className="primary" onClick={() => start(false, false, true)}>
             Allow Motion
           </button>
           <button onClick={() => start(false, true)}>Use Touch Controls</button>
-          <button onClick={() => prompt(false)}>Back</button>
+          <button
+            onClick={() => {
+              prompt(false);
+              if (!paused) void fullscreen.leave();
+            }}
+          >
+            Back
+          </button>
         </section>
       );
     if (q === "home")
@@ -509,6 +515,8 @@ function App() {
             "Describe without banned words",
             "Alternate each movie",
           ])}
+          <h3>Controls</h3>
+          {toggle("motion", "Motion controls")}
           <footer>
             {error ? (
               <button onClick={() => location.reload()}>
@@ -595,7 +603,7 @@ function App() {
     if (practice) {
       const test = !deck.length;
       return (
-        <section>
+        <section className="calibrate">
           <h2>
             {denied
               ? "Motion unavailable"
@@ -609,6 +617,18 @@ function App() {
               ? "Check browser permissions and HTTPS, or play with touch."
               : "Motion senses your guesses. Tilt down for correct, up to skip, then return upright."}
           </p>
+          {denied && (
+            <button
+              onClick={async () => {
+                if (await allow()) {
+                  deny(false);
+                  d({ type: "enableMotion" });
+                }
+              }}
+            >
+              Retry motion permission
+            </button>
+          )}
           {s.motion && !portrait && (
             <>
               <h2 aria-live="polite">{status}</h2>
@@ -730,6 +750,19 @@ function App() {
       return (
         <section>
           <h2>Paused</h2>
+          {!fullscreen.full && (
+            <>
+              <button onClick={() => fullscreen.enter()}>
+                Enter fullscreen
+              </button>
+              {fullscreen.failed && (
+                <p>
+                  Fullscreen unavailable. Add this game to your Home Screen and
+                  open it there for a larger view.
+                </p>
+              )}
+            </>
+          )}
           <button className="primary" onClick={pause}>
             Resume
           </button>
@@ -745,45 +778,28 @@ function App() {
           </button>
         </section>
       );
-    if (summary) {
-      const list = a.slice(-10);
+    if (handoff)
       return (
         <section>
-          <label>Round {r} / 3 complete</label>
-          <div
-            className="ring"
-            style={{
-              background:
-                "conic-gradient(var(--cyan) " +
-                score(list) * 10 +
-                "%,#342851 0)",
-            }}
-          >
-            <b>{score(list)}/10</b>
-          </div>
-          {stats(list)}
-          <h3 className="text-center!">Total score · {points}/30</h3>
+          <label>Pass the phone</label>
+          <h2>Ready for round {r + 1}?</h2>
           <button
             className="primary"
             onClick={() => {
-              if (r === 3) go("finalResults");
-              else if (s.motion) d({ type: "next" });
-              else {
-                d({ type: "next" });
-                ready(true);
-              }
+              d({ type: "next" });
+              if (!s.motion) ready(true);
+              else void fullscreen.enter();
             }}
           >
-            {r === 3 ? "See Results" : "Start Round " + (r + 1)}
+            Start Round {r + 1}
           </button>
         </section>
       );
-    }
     if (final) {
       const text =
         "I scored " + points + "/30 on Phantom Charades! " + location.origin;
       return (
-        <section>
+        <section className="results">
           {Array.from({ length: 35 }, (_, i) => (
             <i
               className="confetti"
@@ -798,8 +814,20 @@ function App() {
           <label>
             {record ? "New personal best!" : "Best · " + p.best + "/30"}
           </label>
+          <div
+            className="ring"
+            style={{
+              background:
+                "conic-gradient(var(--cyan) " +
+                (points / total) * 100 +
+                "%,#342851 0)",
+            }}
+          >
+            <b>
+              {points}/{total}
+            </b>
+          </div>
           <h2>
-            {points}/30 ·{" "}
             {
               [
                 "Movie Beginner",
@@ -812,13 +840,31 @@ function App() {
               ][points === 30 ? 6 : Math.max(0, Math.ceil(points / 5) - 1)]
             }
           </h2>
-          {[0, 1, 2].map((i) => (
-            <article key={i}>
-              R{i + 1}
-              {stats(a.slice(i * 10, i * 10 + 10))}
-            </article>
-          ))}
           {stats(a)}
+          <table>
+            <caption>All rounds</caption>
+            <thead>
+              <tr>
+                <th>Round</th>
+                <th>Correct</th>
+                <th>Skipped</th>
+                <th>Unplayed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: rules.rounds }, (_, i) => {
+                const row = a.slice(i * rules.size, (i + 1) * rules.size);
+                return (
+                  <tr key={i}>
+                    <th>{i + 1}</th>
+                    <td>{score(row)}</td>
+                    <td>{row.filter((x) => x === "Skipped").length}</td>
+                    <td>{row.filter((x) => x === "Unattempted").length}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
           <button className="primary" onClick={() => start()}>
             Play Again
           </button>

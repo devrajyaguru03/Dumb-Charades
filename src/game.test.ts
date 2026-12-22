@@ -8,7 +8,7 @@ import {
   score,
   type Movie,
 } from "./game";
-import { Gesture, pitch, wrap } from "./useMotionControls";
+import { Gesture, gravityPitch, pitch, wrap } from "./useMotionControls";
 import bol from "../public/data/bollywood.json";
 import hol from "../public/data/hollywood.json";
 const movies = [...bol, ...hol] as Movie[];
@@ -70,7 +70,7 @@ test("tenth ends round", () =>
       { ...hit, answers: Array(10).fill("Correct") },
       { type: "tick", now: 4500 },
     ).phase,
-  ).toBe("roundSummary"));
+  ).toBe("handoff"));
 test("expired answers rejected", () => {
   const s = reducer(game, { type: "Correct", now: 93450 });
   expect(s.answers).toEqual(Array(10).fill("Unattempted"));
@@ -97,4 +97,39 @@ test("threshold hold, duplicates and neutral recovery", () => {
   g.feed(10, 1050);
   g.feed(-50, 1200);
   expect(g.feed(-51, 1400)).toBe("Skipped");
+});
+test("rotation around screen normal does not manufacture a tilt", () => {
+  expect(pitch(90, 0, 90)).toBeCloseTo(0);
+  expect(pitch(0, -90, 0)).toBeCloseTo(0);
+});
+test("gravity rejects acceleration spikes and detects both directions", () => {
+  expect(gravityPitch(0, 0, 20)).toBeNaN();
+  expect(gravityPitch(6.93, 0, -6.93)).toBeCloseTo(45);
+  expect(gravityPitch(-6.93, 0, 6.93)).toBeCloseTo(-45);
+});
+test("stale tilt and short spikes cannot score", () => {
+  const g = new Gesture();
+  g.feed(0, 0);
+  g.feed(50, 20);
+  expect(g.feed(51, 700)).toBeUndefined();
+  g.feed(0, 720);
+  g.feed(-55, 760);
+  expect(g.feed(0, 820)).toBeUndefined();
+});
+test("last timeout goes straight to combined results", () => {
+  const result = reducer(
+    { ...game, round: 3, answers: Array(21).fill("Correct") },
+    { type: "tick", now: game.deadline },
+  );
+  expect(result.phase).toBe("finalResults");
+  expect(result.answers).toHaveLength(30);
+  expect(score(result.answers)).toBe(21);
+});
+test("last feedback goes straight to combined results", () => {
+  expect(
+    reducer(
+      { ...hit, round: 3, answers: Array(30).fill("Skipped") },
+      { type: "tick", now: hit.until },
+    ).phase,
+  ).toBe("finalResults");
 });

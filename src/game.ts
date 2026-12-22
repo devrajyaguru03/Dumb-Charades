@@ -17,6 +17,7 @@ export const genres =
     " ",
   );
 export interface Movie {
+  sourceUrl?: string;
   id: string;
   title: string;
   year: number;
@@ -96,7 +97,7 @@ type Phase =
   | "playing"
   | "feedback"
   | "paused"
-  | "roundSummary"
+  | "handoff"
   | "finalResults"
   | "review";
 export type Result = "Correct" | "Skipped" | "Unattempted";
@@ -116,6 +117,7 @@ type Action =
   | { type: "start"; deck: Movie[]; seconds: number; motion: boolean }
   | { type: "go"; phase: Phase }
   | { type: "next" }
+  | { type: "enableMotion" }
   | { type: "touch" }
   | {
       type: "pause" | "resume" | "tick" | "Correct" | "Skipped" | "ready";
@@ -139,11 +141,12 @@ export function reducer(s: State, a: Action): State {
     };
   if (a.type === "next")
     return { ...s, round: s.round + 1, phase: "calibration", left: 0 };
+  if (a.type === "enableMotion") return { ...s, motion: true };
   if (a.type === "touch") return { ...s, motion: false };
   const end = s.round * rules.size;
   const finish = (): State => ({
     ...s,
-    phase: "roundSummary",
+    phase: s.round === rules.rounds ? "finalResults" : "handoff",
     answers: s.answers.concat(
       Array(end - s.answers.length).fill("Unattempted"),
     ),

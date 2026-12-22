@@ -13,20 +13,20 @@ npm run dev
 
 Open the localhost URL printed by Vite. On desktop, touch controls are the default. Press ↓ for correct, ↑ to skip and Space to pause or resume. On phones, use the settings gear to choose motion, reverse direction, audio, vibration, reduced animation, or a 30, 60, 90 or 120 second timer. Preferences, the last valid filters, the previous completed deck and your high score stay in localStorage when available. Reloading discards an active game.
 
-Choose **Let's Play**, an industry, genres, difficulty and mode. Genres match any selected value. If fewer than 30 titles match, broaden the filters. Each of three rounds has ten unique titles. Correct answers earn one point. Skips and movies left when time expires score zero. Pass the phone between rounds. At the end, review all movies or share the score.
+Choose **Let's Play**, an industry, genres, difficulty and mode. Genres match any selected value. If fewer than 30 titles match, broaden the filters. Each of three rounds has ten unique titles. Correct answers earn one point. Skips and movies left when time expires score zero. Pass the phone between rounds. Scores appear together after round three. Review all movies or share the score.
 
 ## Implementation
 
 - `src/game.ts` contains rules, filtering, Fisher–Yates shuffling, selection and the reducer. Mixed play alternates draws from both industries before shuffling each round. Fresh titles take priority when one pool only has recent entries. Performance deadlines determine expiry and the time held during pauses.
-- `src/useMotionControls.ts` projects the device orientation onto the screen axes, smooths angle changes and calibrates for two stable seconds. A tilt of 40° for 150 ms triggers an answer. The next gesture requires a return within 15° of neutral and 500 ms of cooldown. Motion listeners run during practice and active play. Rotation and tab hiding can pause play.
+- `src/useMotionControls.ts` projects the device orientation onto the screen axes, smooths angle changes and calibrates using at least eight stable samples over 1.6 seconds. The game switches to gravity readings if orientation events are unavailable during calibration. A lost signal pauses active play. A tilt of 40° for 150 ms triggers an answer. The next gesture requires a return within 15° of neutral and 500 ms of cooldown. Motion listeners run during practice and active play. Rotation and tab hiding can pause play.
 - `src/main.tsx` connects the screens, Web Audio cues, optional vibration and local storage. Outfit and the original SVG mascot are bundled locally.
 - `vite.config.ts` generates a manifest and Workbox service worker for production. After an online first load and worker activation, the shell, font, icons and both JSON files are available offline. Rebuilding generates updated asset revisions. Allow the worker to update online and reopen the app. Browser storage eviction can remove offline data.
 
 ## Catalogue and editing
 
-The starter set contains 108 Hindi films and 107 Hollywood films. Movie names, years and classifications were curated manually from general film knowledge and the examples in the brief. Plot and acting clues were written for this project. No external API, web scraper, posters, film clips, IMDb datasets or TMDB content were used. Difficulty and genre are editorial choices. Release years have not been independently checked against a source for every film. Verify them before publication, particularly where festival and theatrical years differ.
+The catalogue contains 112 Hindi films and 112 Hollywood films. Nine additions use manually selected title and year facts from [Plex](https://watch.plex.tv/en-GB). Each includes a sourceUrl. No Plex descriptions or media are bundled. Movie names, years and classifications were curated manually from general film knowledge and the examples in the brief. Plot and acting clues were written for this project. No external API, web scraper, posters, film clips, IMDb datasets or TMDB content were used. Difficulty and genre are editorial choices. Release years have not been independently checked against a source for every film. Verify them before publication, particularly where festival and theatrical years differ.
 
-Edit `scripts/bollywood.txt` or `scripts/hollywood.txt`. Each line uses five pipe-separated fields in this order.
+Edit `scripts/bollywood.txt` or `scripts/hollywood.txt`. Each line uses five pipe-separated fields in this order. An optional sixth field stores a Plex path relative to watch.plex.tv.
 
 ```text
 Title|YYYY e Genre Genre|Opening clue/Second clue/Final clue|Action one,Action two,Action three|Extra forbidden term
@@ -49,6 +49,8 @@ For future imports, [Wikidata structured data](https://www.wikidata.org/wiki/Wik
 ## Phone testing
 
 Use a trusted HTTPS origin. Localhost works on the same device, but a phone visiting an HTTP LAN address may lack sensor and service worker access. For local network testing, run Vite behind a trusted development HTTPS proxy. Use a certificate trusted by the phone.
+
+Fullscreen is requested on Start Game and retained through pauses and handoffs. If you leave fullscreen, open Pause and choose Enter fullscreen. If the browser blocks it, try launching the installed game from the Home Screen.
 
 1. In iOS Safari and Android Chrome, open **How to Play** and try motion. Grant permission on request. Hold the screen upright in landscape facing away from you. Keep still until ready.
 2. Test both landscape directions. Tip the screen towards the floor for correct, return upright, then towards the ceiling to skip. Hold a tilt to check for duplicate answers. Use reverse tilt if necessary.

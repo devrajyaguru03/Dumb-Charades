@@ -5,11 +5,16 @@ for (const industry of ["bollywood", "hollywood"]) {
     .trim()
     .split("\n")
     .map((line) => {
-      const [title, meta, plot, hints, word] = line.split("|");
+      const [title, meta, plot, hints, word, plex] = line.split("|");
       const [year, d, ...genres] = meta.split(" ");
       return {
         id: industry + "-" + year + "-" + title,
         title,
+        ...(plex
+          ? {
+              sourceUrl: "https://watch.plex.tv/" + plex,
+            }
+          : {}),
         industry,
         year: +year,
         language: industry === "bollywood" ? "Hindi" : "English",

@@ -2885,5 +2885,145 @@
       "The Pursuit of Happyness",
       "Internship"
     ]
+  },
+  {
+    "id": "hollywood-2006-Outsourced",
+    "title": "Outsourced",
+    "sourceUrl": "https://watch.plex.tv/en-GB",
+    "industry": "hollywood",
+    "year": 2006,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "difficulty": "Medium",
+    "plot": "An American manager travels to India to train the team taking over his department and discovers how much he has to learn from his new colleagues.",
+    "explanationHints": [
+      "An American manager travels to India to train the team taking over his department",
+      "and discovers how much he has to learn",
+      "from his new colleagues"
+    ],
+    "actingHints": [
+      "Put on a headset",
+      "Teach sales pitches",
+      "Throw festival colours"
+    ],
+    "forbiddenWords": [
+      "Outsourced",
+      "Call centre"
+    ]
+  },
+  {
+    "id": "hollywood-1984-All of Me",
+    "title": "All of Me",
+    "sourceUrl": "https://watch.plex.tv/en-GB",
+    "industry": "hollywood",
+    "year": 1984,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A dying heiress hopes to transfer her spirit into another body but a mishap leaves her sharing control of a bewildered lawyer’s movements.",
+    "explanationHints": [
+      "A dying heiress hopes to transfer her spirit into another body",
+      "but a mishap leaves her sharing control",
+      "of a bewildered lawyer’s movements"
+    ],
+    "actingHints": [
+      "Pour from a bowl",
+      "Fight your own hand",
+      "Walk in two directions"
+    ],
+    "forbiddenWords": [
+      "All of Me",
+      "Soul"
+    ]
+  },
+  {
+    "id": "hollywood-1980-Somewhere in Time",
+    "title": "Somewhere in Time",
+    "sourceUrl": "https://watch.plex.tv/en-GB",
+    "industry": "hollywood",
+    "year": 1980,
+    "language": "English",
+    "genres": [
+      "Romance",
+      "Fantasy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A playwright staying at a grand hotel becomes captivated by a portrait and tries to reach the past to meet the actress in the picture.",
+    "explanationHints": [
+      "A playwright staying at a grand hotel becomes captivated by a portrait",
+      "and tries to reach the past",
+      "to meet the actress in the picture"
+    ],
+    "actingHints": [
+      "Wind a pocket watch",
+      "Admire a portrait",
+      "Hypnotise yourself"
+    ],
+    "forbiddenWords": [
+      "Somewhere in Time",
+      "Hotel"
+    ]
+  },
+  {
+    "id": "hollywood-2011-Take Me Home Tonight",
+    "title": "Take Me Home Tonight",
+    "sourceUrl": "https://watch.plex.tv/en-GB",
+    "industry": "hollywood",
+    "year": 2011,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "difficulty": "Hard",
+    "plot": "A recent graduate working in a video store pretends to have a glamorous job to impress an old crush at a wild end-of-summer party.",
+    "explanationHints": [
+      "A recent graduate working in a video store pretends to have a glamorous job",
+      "to impress an old crush",
+      "at a wild end-of-summer party"
+    ],
+    "actingHints": [
+      "Rewind a cassette",
+      "Adjust an imaginary tie",
+      "Roll inside a ball"
+    ],
+    "forbiddenWords": [
+      "Take Me Home Tonight",
+      "Party"
+    ]
+  },
+  {
+    "id": "hollywood-2001-Heartbreakers",
+    "title": "Heartbreakers",
+    "sourceUrl": "https://watch.plex.tv/en-GB",
+    "industry": "hollywood",
+    "year": 2001,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "difficulty": "Medium",
+    "plot": "A mother and daughter work together to trick wealthy men into costly divorces but a genuine romantic attachment threatens their carefully rehearsed routine.",
+    "explanationHints": [
+      "A mother and daughter work together to trick wealthy men into costly divorces",
+      "but a genuine romantic attachment",
+      "threatens their carefully rehearsed routine"
+    ],
+    "actingHints": [
+      "Show off a diamond ring",
+      "Serve divorce papers",
+      "Divide a pile of cash"
+    ],
+    "forbiddenWords": [
+      "Heartbreakers",
+      "Con"
+    ]
   }
 ]
