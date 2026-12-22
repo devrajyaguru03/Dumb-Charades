@@ -90,13 +90,13 @@ test("both landscape directions", () => {
 test("threshold hold, duplicates and neutral recovery", () => {
   const g = new Gesture();
   g.feed(0, 0);
-  g.feed(34, 50);
-  expect(g.feed(44, 210)).toBeUndefined();
-  expect(g.feed(45, 360)).toBe("Correct");
-  expect(g.feed(45, 1000)).toBeUndefined();
-  g.feed(10, 1050);
-  g.feed(-50, 1200);
-  expect(g.feed(-51, 1400)).toBe("Skipped");
+  g.feed(14, 50);
+  expect(g.feed(-15, 210)).toBeUndefined();
+  expect(g.feed(-15, 360)).toBe("Correct");
+  expect(g.feed(-15, 1000)).toBeUndefined();
+  g.feed(7, 1050);
+  g.feed(15, 1200);
+  expect(g.feed(15, 1400)).toBe("Skipped");
 });
 test("rotation around screen normal does not manufacture a tilt", () => {
   expect(pitch(90, 0, 90)).toBeCloseTo(0);
@@ -134,18 +134,54 @@ test("last feedback goes straight to combined results", () => {
   ).toBe("finalResults");
 });
 test.each([
-  [25, 28],
-  [35, 38],
-  [45, 48],
+  [11, 14],
+  [15, 18],
+  [22, 25],
 ])("sensitivity %i requires an intentional tilt", (threshold, angle) => {
   const gesture = new Gesture(threshold);
   gesture.feed(0, 0);
   gesture.feed(threshold - 1, 20);
-  expect(gesture.feed(angle, 190)).toBeUndefined();
-  expect(gesture.feed(angle, 350)).toBe("Correct");
-  expect(gesture.feed(angle, 950)).toBeUndefined();
+  expect(gesture.feed(-angle, 190)).toBeUndefined();
+  expect(gesture.feed(-angle, 350)).toBe("Correct");
+  expect(gesture.feed(-angle, 950)).toBeUndefined();
 });
 test("feedback lasts 400ms", () => {
   expect(reducer(hit, { type: "tick", now: 4399 }).phase).toBe("feedback");
   expect(reducer(hit, { type: "tick", now: 4400 }).phase).toBe("playing");
+});
+test("touch handoff starts exactly after seven seconds", () => {
+  const gap = reducer(game, { type: "tick", now: game.deadline });
+  expect(reducer(gap, { type: "tick", now: gap.until - 1 })).toBe(gap);
+  expect(gap.until - game.deadline).toBe(7000);
+  expect(reducer(gap, { type: "tick", now: gap.until })).toMatchObject({
+    phase: "playing",
+    round: 2,
+    deadline: gap.until + 90000,
+  });
+});
+test("motion handoff waits for steady input without spending playing time", () => {
+  const gap = reducer(
+    { ...game, motion: true },
+    { type: "tick", now: game.deadline },
+  );
+  expect(reducer(gap, { type: "ready", now: gap.until - 1 })).toBe(gap);
+  expect(reducer(gap, { type: "tick", now: gap.until + 2000 })).toBe(gap);
+  expect(reducer(gap, { type: "ready", now: gap.until + 3000 })).toMatchObject({
+    phase: "playing",
+    round: 2,
+    deadline: gap.until + 93000,
+  });
+});
+test("small movements, hold duration and cooldown", () => {
+  const g = new Gesture();
+  g.feed(0, 0);
+  g.feed(-6, 100);
+  g.feed(-15, 200);
+  expect(g.feed(-15, 319)).toBeUndefined();
+  expect(g.feed(-15, 320)).toBe("Correct");
+  g.feed(0, 500);
+  g.feed(17, 650);
+  expect(g.feed(17, 800)).toBeUndefined();
+  g.feed(17, 920);
+  expect(g.feed(17, 1040)).toBe("Skipped");
 });

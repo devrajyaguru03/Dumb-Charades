@@ -89,7 +89,7 @@ function load() {
   return prefs;
 }
 let ctx: AudioContext;
-function cue(p: typeof prefs, notes: number[], buzz = 0) {
+function cue(p: typeof prefs, notes: number[], buzz: number | number[] = 0) {
   try {
     if (p.vibration && buzz) navigator.vibrate?.(buzz);
     if (!p.sound || !window.AudioContext) return;
@@ -198,13 +198,24 @@ function App() {
     if (paused && !fullscreen.full) void fullscreen.enter();
     act(paused ? "resume" : "pause");
   };
+  const remaining = handoff
+    ? Math.max(
+        0,
+        Math.min(rules.handoff / 1000, Math.ceil((s.until - now) / 1000)),
+      )
+    : 0;
+  const settling = handoff && remaining <= rules.countdown;
   const status = useMotionControls(
-    s.motion && (live || practice) && !portrait,
-    practice,
+    s.motion && (live || feedback || practice || settling) && !portrait,
+    practice || settling,
     p.reverse,
     rules.sensitivity[p.sensitivity],
+    handoff ? s.until : 0,
     () => {
-      if (deck.length) ready();
+      if (deck.length) {
+        cue(p, [1040], 25);
+        ready();
+      }
     },
     act,
     () => act("pause"),
@@ -240,7 +251,7 @@ function App() {
       e.preventDefault();
       if (e.repeat) return;
       if (e.code === "Space") pause();
-      else if (live) act(e.code === "ArrowDown" ? "Correct" : "Skipped");
+      else if (live) act(e.code === "ArrowUp" ? "Correct" : "Skipped");
     }
     window.addEventListener("keydown", key);
     window.addEventListener("resize", resize);
@@ -252,31 +263,46 @@ function App() {
     };
   }, [q, help, modal, s.motion, portrait]);
   useEffect(() => {
-    if (!(count || live || feedback)) return;
+    if (!(count || live || feedback || handoff)) return;
     let previous = -1;
     const tick = () => {
       const t = performance.now();
       const value = Math.ceil(
-        ((count ? s.until - 450 : s.deadline) - t) / 1000,
+        ((count ? s.until - 450 : handoff ? s.until : s.deadline) - t) / 1000,
       );
       if (value !== previous) {
         time(t);
         previous = value;
       }
-      if (t >= (live ? s.deadline : s.until)) d({ type: "tick", now: t });
+      if (
+        (!handoff || (!s.motion && !document.hidden)) &&
+        t >= (live ? s.deadline : s.until)
+      )
+        d({ type: "tick", now: t });
     };
     tick();
     const timer = setInterval(tick, 50);
     return () => clearInterval(timer);
-  }, [q]);
+  }, [q, s.motion]);
+  useEffect(() => {
+    if (
+      handoff &&
+      remaining > 0 &&
+      remaining <= rules.countdown &&
+      !document.hidden
+    )
+      cue(p, [520], 25);
+  }, [handoff, remaining]);
   useEffect(() => {
     if (count) cue(p, digit ? [440] : [660, 880], 30);
     if (live && seconds > 0 && seconds <= 10) cue(p, [1100]);
   }, [count ? digit : live && seconds <= 10 ? seconds : -1, q]);
   useEffect(() => {
-    if (feedback)
-      cue(p, a.at(-1) === "Correct" ? [880, 1320, 1760] : [660, 330], 55);
-    if (handoff) cue(p, [660, 880]);
+    if (feedback) {
+      if (a.at(-1) === "Correct") cue(p, [1040, 1560], 55);
+      else cue(p, [660, 330], [30, 45, 30]);
+    }
+    if (handoff) cue(p, [880, 1320, 880], 100);
     if (final && completed.current !== deck) {
       completed.current = deck;
       const best = points > p.best;
@@ -576,23 +602,23 @@ function App() {
             "Turn your phone sideways.",
             "Hold it at your forehead, facing friends.",
             "Friends act silently or explain without banned words.",
-            "Tilt down for a correct guess.",
-            "Tilt up to skip.",
+            "Tilt slightly up for a correct guess.",
+            "Tilt slightly down to skip.",
             "Return upright before your next tilt.",
           ].map((x, i) => {
             const Icon = [
               Smartphone,
               Smartphone,
               Drama,
-              ArrowDown,
               ArrowUp,
+              ArrowDown,
               RotateCcw,
             ][i];
             return (
               <article key={x}>
                 <Icon
                   className={
-                    i < 2 ? "rotate-90" : i === 3 ? "down" : i === 4 ? "up" : ""
+                    i < 2 ? "rotate-90" : i === 3 ? "up" : i === 4 ? "down" : ""
                   }
                 />
                 {x}
@@ -601,7 +627,7 @@ function App() {
           })}
           <p>
             Motion access lets the phone sense tilts locally. Tap Correct or
-            Skip, or use ↓ and ↑. Space pauses or resumes.
+            Skip, or use ↑ and ↓. Space pauses or resumes.
           </p>
           {help ? (
             <button onClick={() => tell(false)}>Back to pause</button>
@@ -637,7 +663,7 @@ function App() {
           <p>
             {denied
               ? "Check browser permissions and HTTPS, or play with touch."
-              : "Tilt down for correct, up to skip. Return upright after each tilt."}
+              : "Tilt slightly up for correct, down to skip. Return upright after each tilt."}
           </p>
           {denied && (
             <button
@@ -712,7 +738,7 @@ function App() {
       return (
         <div className={s.motion ? "board tilt" : "board"}>
           <header>
-            Round {r}/3
+            {r}/3
             <b className={seconds <= 10 ? "warn" : ""}>
               {String(Math.floor(seconds / 60)).padStart(2, "0")}:
               {String(seconds % 60).padStart(2, "0")}
@@ -729,11 +755,11 @@ function App() {
           </div>
           <div className="answers">
             <button className="yes" onClick={() => act("Correct")}>
-              <ArrowDown />
+              <ArrowUp />
               Correct
             </button>
             <button className="no" onClick={() => act("Skipped")}>
-              <ArrowUp />
+              <ArrowDown />
               Skip
             </button>
           </div>
@@ -796,19 +822,29 @@ function App() {
       );
     if (handoff)
       return (
-        <section>
+        <section className="handoff">
           <label>Round {r + 1}</label>
-          <h2>Pass the phone</h2>
-          <button
-            className="primary"
-            onClick={() => {
-              d({ type: "next" });
-              if (!s.motion) ready(true);
-              if (!fullscreen.full) void fullscreen.enter();
-            }}
-          >
-            Ready
-          </button>
+          <h2>
+            {settling && s.motion
+              ? portrait
+                ? "Rotate your phone"
+                : "Hold steady at your forehead"
+              : "Pass the phone"}
+          </h2>
+          {remaining > 0 ? (
+            <strong key={remaining}>{remaining}</strong>
+          ) : (
+            <p aria-live="polite">
+              {portrait ? "Turn sideways to start" : status}
+            </p>
+          )}
+          {s.motion && remaining === 0 ? (
+            <button onClick={() => d({ type: "touch" })}>
+              Use Touch Controls
+            </button>
+          ) : (
+            <p>Next round starts automatically</p>
+          )}
         </section>
       );
     if (final) {

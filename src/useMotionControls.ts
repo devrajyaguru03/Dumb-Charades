@@ -49,7 +49,7 @@ export class Gesture {
     } else if (t - this.since >= rules.hold) {
       this.last = t;
       this.state = "WAIT_FOR_NEUTRAL";
-      return x > 0 ? "Correct" : "Skipped";
+      return x < 0 ? "Correct" : "Skipped";
     }
   }
 }
@@ -78,6 +78,7 @@ export function useMotionControls(
   practice: boolean,
   reverse: boolean,
   threshold: number,
+  startAfter: number,
   calibrated: () => void,
   answer: (v: "Correct" | "Skipped") => void,
   pause: () => void,
@@ -163,10 +164,16 @@ export function useMotionControls(
         }
         sum += x;
         samples++;
-        if (t - start < 1600 || samples < 8) {
+        if (t - start < rules.calibration || samples < 8) {
           report(
-            "Hold still · " + Math.max(1, Math.ceil((1600 - t + start) / 1000)),
+            "Hold still · " +
+              Math.max(1, Math.ceil((rules.calibration - t + start) / 1000)),
           );
+          return;
+        }
+        // Keep checking stability until the handoff ends, even after a steady spell.
+        if (t < startAfter) {
+          report("Keep steady");
           return;
         }
         base.current = sum / samples;
@@ -213,6 +220,6 @@ export function useMotionControls(
       window.removeEventListener("orientationchange", reset);
       screen.orientation?.removeEventListener("change", reset);
     };
-  }, [active, practice, reverse, threshold]);
+  }, [active, practice, reverse, threshold, startAfter]);
   return status;
 }
