@@ -198,7 +198,7 @@ button:disabled {
   font-size: 22px;
 }
 h1 {
-  font-size: min(17.4vw, 78px, 9.6dvh);
+  font-size: min(18vw, 82px, 10dvh);
   text-transform: uppercase;
   font-weight: 1000;
   letter-spacing: -0.064em;
@@ -210,8 +210,8 @@ h1 {
   filter: drop-shadow(0 6px 12px #120627);
 }
 h1 span {
-  display: block;
-  font-size: 0.92em;
+  display: inline-block;
+  padding-right: 0.07em;
   background: linear-gradient(#facaff, #c78cff 42%, #9751ff 86%);
   background-clip: text;
   color: transparent;
@@ -660,11 +660,12 @@ body:has(.board, .flash) {
     gap: 8px 22px;
     align-items: center;
   }
-  .results img {
-    display: none;
+  .results .reward {
+    grid-column: 1;
+    grid-row: 1;
   }
   .results label,
-  .results h2,
+  .results .award,
   .results .ring,
   .results .totals {
     grid-column: 1;
@@ -676,7 +677,7 @@ body:has(.board, .flash) {
   }
   .results .ring {
     grid-column: 2;
-    grid-row: 1/4;
+    grid-row: 1/5;
   }
   .results button {
     margin: 4px 0;
@@ -843,4 +844,99 @@ summary {
 }
 .handoff h2 {
   font-size: clamp(22px, 7dvh, 42px);
+}
+
+.reward {
+  position: relative;
+  width: 94px;
+  margin: 14px auto 8px;
+}
+.reward .ghost {
+  width: 100%;
+  animation: none;
+}
+.reward svg {
+  position: absolute;
+  width: 44%;
+  height: auto;
+  top: -12%;
+  left: 20%;
+  rotate: -10deg;
+  fill: #ffcb54;
+  color: #ffec9f;
+  filter: drop-shadow(0 2px 3px #301456);
+}
+.reward.shades svg {
+  width: 53%;
+  left: 21%;
+  top: 31%;
+}
+.reward.popcorn svg,
+.reward.gold svg:last-child {
+  width: 42%;
+  left: 30%;
+  top: 54%;
+  color: #ffd362;
+  fill: #ed506b;
+  rotate: 6deg;
+}
+.reward.gold img {
+  filter: sepia(1) saturate(4) drop-shadow(0 0 14px #ffc64888);
+}
+.reward.gold svg:last-child {
+  fill: #ffbc35;
+  color: #fff4bc;
+}
+.award h2 {
+  margin: 10px auto 4px;
+  text-wrap: balance;
+}
+.resultActions {
+  display: flex;
+  gap: 8px;
+}
+.resultActions button {
+  font-size: 15px;
+}
+.results .totals {
+  margin-block: 14px;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .results .reward {
+    width: 60px;
+    margin: 8px auto 0;
+  }
+  .results .award h2 {
+    font-size: 24px;
+    margin: 0;
+  }
+  .results .totals {
+    margin: 0;
+  }
+  .results .award p {
+    font-size: 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .results {
+    gap: 4px 16px;
+    padding-block: max(8px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-bottom));
+  }
+  .results .totals {
+    margin: 0;
+  }
+  .results .ring {
+    width: 156px;
+  }
+  .results summary {
+    padding: 12px 0;
+  }
+  .results button {
+    min-height: 48px;
+    margin: 0;
+  }
+  .results .reward {
+    width: 48px;
+  }
 }
