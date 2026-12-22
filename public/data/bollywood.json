@@ -2905,5 +2905,117 @@
       "Chachi 420",
       "Nanny"
     ]
+  },
+  {
+    "id": "bollywood-1997-Dil To Pagal Hai",
+    "title": "Dil To Pagal Hai",
+    "sourceUrl": "https://watch.plex.tv/en-GB/movie/dil-to-pagal-hai",
+    "industry": "bollywood",
+    "year": 1997,
+    "language": "Hindi",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "difficulty": "Medium",
+    "plot": "A stage director needs a new lead when his dancer is injured and the replacement brings an unexpected romantic complication to the company’s latest musical.",
+    "explanationHints": [
+      "A stage director needs a new lead when his dancer is injured",
+      "and the replacement brings an unexpected romantic complication",
+      "to the company’s latest musical"
+    ],
+    "actingHints": [
+      "Direct a rehearsal",
+      "Hold an injured ankle",
+      "Draw a heart in the air"
+    ],
+    "forbiddenWords": [
+      "Dil To Pagal Hai",
+      "Dance"
+    ]
+  },
+  {
+    "id": "bollywood-1993-Darr",
+    "title": "Darr",
+    "sourceUrl": "https://watch.plex.tv/en-GB/movie/darr-1993",
+    "industry": "bollywood",
+    "year": 1993,
+    "language": "Hindi",
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "difficulty": "Easy",
+    "plot": "A young woman looks forward to marrying a naval officer while an obsessive admirer shadows her movements and intrudes on her life with disturbing calls.",
+    "explanationHints": [
+      "A young woman looks forward to marrying a naval officer",
+      "while an obsessive admirer shadows her movements",
+      "and intrudes on her life with disturbing calls"
+    ],
+    "actingHints": [
+      "Salute from a ship",
+      "Hide behind a tree",
+      "Hang up in fright"
+    ],
+    "forbiddenWords": [
+      "Darr",
+      "Kiran"
+    ]
+  },
+  {
+    "id": "bollywood-1993-Baazigar",
+    "title": "Baazigar",
+    "sourceUrl": "https://watch.plex.tv/en-GB/movie/baazigar",
+    "industry": "bollywood",
+    "year": 1993,
+    "language": "Hindi",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "A young man uses different identities to get close to two sisters as he pursues a dangerous plan against their wealthy businessman father.",
+    "explanationHints": [
+      "A young man uses different identities to get close to two sisters",
+      "as he pursues a dangerous plan",
+      "against their wealthy businessman father"
+    ],
+    "actingHints": [
+      "Race around a track",
+      "Switch name badges",
+      "Lean over a rooftop"
+    ],
+    "forbiddenWords": [
+      "Baazigar",
+      "Revenge"
+    ]
+  },
+  {
+    "id": "bollywood-2003-Bhoot",
+    "title": "Bhoot",
+    "sourceUrl": "https://watch.plex.tv/it/movie/bhoot-2003",
+    "industry": "bollywood",
+    "year": 2003,
+    "language": "Hindi",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "difficulty": "Medium",
+    "plot": "A couple moves into a high-rise apartment with a tragic history and the husband seeks answers when his wife begins behaving strangely at night.",
+    "explanationHints": [
+      "A couple moves into a high-rise apartment with a tragic history",
+      "and the husband seeks answers",
+      "when his wife begins behaving strangely at night"
+    ],
+    "actingHints": [
+      "Ride a lift upstairs",
+      "Walk in your sleep",
+      "Point at an apparition"
+    ],
+    "forbiddenWords": [
+      "Bhoot",
+      "Apartment"
+    ]
   }
 ]
