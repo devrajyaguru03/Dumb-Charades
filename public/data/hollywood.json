@@ -1,0 +1,2889 @@
+[
+  {
+    "id": "hollywood-1997-Titanic",
+    "title": "Titanic",
+    "industry": "hollywood",
+    "year": 1997,
+    "language": "English",
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "difficulty": "Easy",
+    "plot": "A young artist travelling in steerage falls for a wealthy passenger as their luxury liner heads towards disaster in the North Atlantic.",
+    "explanationHints": [
+      "A young artist travelling in steerage",
+      "falls for a wealthy passenger",
+      "as their luxury liner heads towards disaster in the North Atlantic"
+    ],
+    "actingHints": [
+      "Spread both arms",
+      "Sketch a portrait",
+      "Cling to wood"
+    ],
+    "forbiddenWords": [
+      "Titanic",
+      "Iceberg"
+    ]
+  },
+  {
+    "id": "hollywood-2010-Inception",
+    "title": "Inception",
+    "industry": "hollywood",
+    "year": 2010,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "difficulty": "Easy",
+    "plot": "A thief who steals secrets from sleeping minds accepts a different assignment to plant an idea deep inside an heir’s subconscious.",
+    "explanationHints": [
+      "A thief who steals secrets from sleeping minds",
+      "accepts a different assignment",
+      "to plant an idea deep inside an heir’s subconscious"
+    ],
+    "actingHints": [
+      "Spin a top",
+      "Fold a city",
+      "Wake with a start"
+    ],
+    "forbiddenWords": [
+      "Inception",
+      "Dream"
+    ]
+  },
+  {
+    "id": "hollywood-2014-Interstellar",
+    "title": "Interstellar",
+    "industry": "hollywood",
+    "year": 2014,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A farmer returns to piloting and leaves his children behind to search beyond a wormhole for a habitable world as crops fail.",
+    "explanationHints": [
+      "A farmer returns to piloting",
+      "and leaves his children behind",
+      "to search beyond a wormhole for a habitable world as crops fail"
+    ],
+    "actingHints": [
+      "Drive a tractor",
+      "Float in space",
+      "Tap a watch"
+    ],
+    "forbiddenWords": [
+      "Interstellar",
+      "Time"
+    ]
+  },
+  {
+    "id": "hollywood-2009-Avatar",
+    "title": "Avatar",
+    "industry": "hollywood",
+    "year": 2009,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A former marine controls a new body on a distant moon and grows close to the people whose home his employers threaten.",
+    "explanationHints": [
+      "A former marine controls a new body on a distant moon",
+      "and grows close to the people",
+      "whose home his employers threaten"
+    ],
+    "actingHints": [
+      "Enter a pod",
+      "Connect a braid",
+      "Ride a flying beast"
+    ],
+    "forbiddenWords": [
+      "Avatar",
+      "Pandora"
+    ]
+  },
+  {
+    "id": "hollywood-1993-Jurassic Park",
+    "title": "Jurassic Park",
+    "industry": "hollywood",
+    "year": 1993,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "Scientists visit an island attraction featuring prehistoric creatures just as a security failure turns a guided tour into a fight for survival.",
+    "explanationHints": [
+      "Scientists visit an island attraction featuring prehistoric creatures",
+      "just as a security failure",
+      "turns a guided tour into a fight for survival"
+    ],
+    "actingHints": [
+      "Dig up bones",
+      "Make tiny arms",
+      "Shake a water glass"
+    ],
+    "forbiddenWords": [
+      "Jurassic Park",
+      "Dinosaurs"
+    ]
+  },
+  {
+    "id": "hollywood-1999-The Matrix",
+    "title": "The Matrix",
+    "industry": "hollywood",
+    "year": 1999,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "difficulty": "Easy",
+    "plot": "A computer hacker follows a mysterious stranger and discovers that the world he knows may be an elaborate simulation run by machines.",
+    "explanationHints": [
+      "A computer hacker follows a mysterious stranger",
+      "and discovers that the world he knows",
+      "may be an elaborate simulation run by machines"
+    ],
+    "actingHints": [
+      "Choose a pill",
+      "Dodge bullets",
+      "Type rapidly"
+    ],
+    "forbiddenWords": [
+      "The Matrix",
+      "Neo"
+    ]
+  },
+  {
+    "id": "hollywood-2008-The Dark Knight",
+    "title": "The Dark Knight",
+    "industry": "hollywood",
+    "year": 2008,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "difficulty": "Easy",
+    "plot": "A masked vigilante and a determined prosecutor try to protect their city from a criminal who uses chaos to test their principles.",
+    "explanationHints": [
+      "A masked vigilante and a determined prosecutor",
+      "try to protect their city",
+      "from a criminal who uses chaos to test their principles"
+    ],
+    "actingHints": [
+      "Flap a cape",
+      "Draw a wide grin",
+      "Toss a coin"
+    ],
+    "forbiddenWords": [
+      "The Dark Knight",
+      "Joker"
+    ]
+  },
+  {
+    "id": "hollywood-1990-Home Alone",
+    "title": "Home Alone",
+    "industry": "hollywood",
+    "year": 1990,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Family"
+    ],
+    "difficulty": "Easy",
+    "plot": "A large family flies to Paris for Christmas without noticing that their youngest son is defending their house against two burglars.",
+    "explanationHints": [
+      "A large family flies to Paris for Christmas",
+      "without noticing that their youngest son",
+      "is defending their house against two burglars"
+    ],
+    "actingHints": [
+      "Slap both cheeks",
+      "Set a trap",
+      "Slip on ice"
+    ],
+    "forbiddenWords": [
+      "Home Alone",
+      "Kevin"
+    ]
+  },
+  {
+    "id": "hollywood-2009-The Hangover",
+    "title": "The Hangover",
+    "industry": "hollywood",
+    "year": 2009,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Mystery"
+    ],
+    "difficulty": "Easy",
+    "plot": "Three friends wake up in Las Vegas with no memory of a bachelor party and must locate the groom before his wedding.",
+    "explanationHints": [
+      "Three friends wake up in Las Vegas",
+      "with no memory of a bachelor party",
+      "and must locate the groom before his wedding"
+    ],
+    "actingHints": [
+      "Rub a headache",
+      "Feel a missing tooth",
+      "Carry a baby carrier"
+    ],
+    "forbiddenWords": [
+      "The Hangover",
+      "Vegas"
+    ]
+  },
+  {
+    "id": "hollywood-2000-Gladiator",
+    "title": "Gladiator",
+    "industry": "hollywood",
+    "year": 2000,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Historical"
+    ],
+    "difficulty": "Easy",
+    "plot": "A betrayed Roman general is sold into slavery and forced to fight for crowds while seeking justice against a new emperor.",
+    "explanationHints": [
+      "A betrayed Roman general is sold into slavery",
+      "and forced to fight for crowds",
+      "while seeking justice against a new emperor"
+    ],
+    "actingHints": [
+      "Rub dirt on hands",
+      "Raise a shield",
+      "Turn a thumb down"
+    ],
+    "forbiddenWords": [
+      "Gladiator",
+      "Arena"
+    ]
+  },
+  {
+    "id": "hollywood-1994-The Lion King",
+    "title": "The Lion King",
+    "industry": "hollywood",
+    "year": 1994,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "difficulty": "Easy",
+    "plot": "A young cub flees his homeland after a tragedy and grows up with unlikely companions while his uncle rules in his place.",
+    "explanationHints": [
+      "A young cub flees his homeland after a tragedy",
+      "and grows up with unlikely companions",
+      "while his uncle rules in his place"
+    ],
+    "actingHints": [
+      "Lift a cub",
+      "Roar proudly",
+      "Walk on a log"
+    ],
+    "forbiddenWords": [
+      "The Lion King",
+      "Simba"
+    ]
+  },
+  {
+    "id": "hollywood-2003-Finding Nemo",
+    "title": "Finding Nemo",
+    "industry": "hollywood",
+    "year": 2003,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A cautious clownfish crosses the ocean with a forgetful companion after a diver captures his son near their coral reef home.",
+    "explanationHints": [
+      "A cautious clownfish crosses the ocean with a forgetful companion",
+      "after a diver captures his son",
+      "near their coral reef home"
+    ],
+    "actingHints": [
+      "Wiggle one fin",
+      "Put on goggles",
+      "Swim through jellyfish"
+    ],
+    "forbiddenWords": [
+      "Finding Nemo",
+      "Dory"
+    ]
+  },
+  {
+    "id": "hollywood-1995-Toy Story",
+    "title": "Toy Story",
+    "industry": "hollywood",
+    "year": 1995,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "difficulty": "Easy",
+    "plot": "A cowboy fears losing his place as a boy’s favourite plaything when a shiny space ranger arrives at a birthday party.",
+    "explanationHints": [
+      "A cowboy fears losing his place as a boy’s favourite plaything",
+      "when a shiny space ranger",
+      "arrives at a birthday party"
+    ],
+    "actingHints": [
+      "Pull a back string",
+      "Open wings",
+      "Freeze like plastic"
+    ],
+    "forbiddenWords": [
+      "Toy Story",
+      "Woody"
+    ]
+  },
+  {
+    "id": "hollywood-1994-The Mask",
+    "title": "The Mask",
+    "industry": "hollywood",
+    "year": 1994,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "difficulty": "Easy",
+    "plot": "A timid bank clerk discovers a mysterious wooden object that transforms him into a wildly confident trickster with extraordinary powers after dark.",
+    "explanationHints": [
+      "A timid bank clerk discovers a mysterious wooden object",
+      "that transforms him into a wildly confident trickster",
+      "with extraordinary powers after dark"
+    ],
+    "actingHints": [
+      "Cover your face",
+      "Spin like a tornado",
+      "Dance wildly"
+    ],
+    "forbiddenWords": [
+      "The Mask",
+      "Green"
+    ]
+  },
+  {
+    "id": "hollywood-1975-Jaws",
+    "title": "Jaws",
+    "industry": "hollywood",
+    "year": 1975,
+    "language": "English",
+    "genres": [
+      "Thriller",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A seaside police chief teams up with a scientist and a hunter to pursue a deadly predator terrorising swimmers during holiday season.",
+    "explanationHints": [
+      "A seaside police chief teams up with a scientist and a hunter",
+      "to pursue a deadly predator",
+      "terrorising swimmers during holiday season"
+    ],
+    "actingHints": [
+      "Make a dorsal fin",
+      "Scan the beach",
+      "Throw a harpoon"
+    ],
+    "forbiddenWords": [
+      "Jaws",
+      "Shark"
+    ]
+  },
+  {
+    "id": "hollywood-1972-The Godfather",
+    "title": "The Godfather",
+    "industry": "hollywood",
+    "year": 1972,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "difficulty": "Medium",
+    "plot": "The youngest son of a powerful New York crime boss tries to stay out of the business until violence threatens his family.",
+    "explanationHints": [
+      "The youngest son of a powerful New York crime boss",
+      "tries to stay out of the business",
+      "until violence threatens his family"
+    ],
+    "actingHints": [
+      "Stroke a cat",
+      "Kiss a ring",
+      "Sit in judgement"
+    ],
+    "forbiddenWords": [
+      "The Godfather",
+      "Mafia"
+    ]
+  },
+  {
+    "id": "hollywood-1994-The Shawshank Redemption",
+    "title": "The Shawshank Redemption",
+    "industry": "hollywood",
+    "year": 1994,
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "difficulty": "Hard",
+    "plot": "A banker sentenced to life behind bars befriends a resourceful fellow inmate and finds ways to preserve hope through decades of confinement.",
+    "explanationHints": [
+      "A banker sentenced to life behind bars",
+      "befriends a resourceful fellow inmate",
+      "and finds ways to preserve hope through decades of confinement"
+    ],
+    "actingHints": [
+      "Grip bars",
+      "Chip at a wall",
+      "Hang a poster"
+    ],
+    "forbiddenWords": [
+      "The Shawshank Redemption",
+      "Prison"
+    ]
+  },
+  {
+    "id": "hollywood-2013-Gravity",
+    "title": "Gravity",
+    "industry": "hollywood",
+    "year": 2013,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "Two astronauts on a routine repair mission are left drifting above Earth when a cloud of debris destroys their spacecraft.",
+    "explanationHints": [
+      "Two astronauts on a routine repair mission",
+      "are left drifting above Earth",
+      "when a cloud of debris destroys their spacecraft"
+    ],
+    "actingHints": [
+      "Repair a satellite",
+      "Spin weightlessly",
+      "Grab a tether"
+    ],
+    "forbiddenWords": [
+      "Gravity",
+      "Orbit"
+    ]
+  },
+  {
+    "id": "hollywood-2015-The Martian",
+    "title": "The Martian",
+    "industry": "hollywood",
+    "year": 2015,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "difficulty": "Medium",
+    "plot": "An astronaut presumed dead by his crew must grow food and contact Earth while stranded far from home on a barren planet.",
+    "explanationHints": [
+      "An astronaut presumed dead by his crew",
+      "must grow food and contact Earth",
+      "while stranded far from home on a barren planet"
+    ],
+    "actingHints": [
+      "Plant potatoes",
+      "Seal a helmet",
+      "Send a signal"
+    ],
+    "forbiddenWords": [
+      "The Martian",
+      "Mars"
+    ]
+  },
+  {
+    "id": "hollywood-1985-Back to the Future",
+    "title": "Back to the Future",
+    "industry": "hollywood",
+    "year": 1985,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Comedy"
+    ],
+    "difficulty": "Medium",
+    "plot": "A teenager accidentally travels to the year his parents met and must ensure they fall in love before he can return home.",
+    "explanationHints": [
+      "A teenager accidentally travels to the year his parents met",
+      "and must ensure they fall in love",
+      "before he can return home"
+    ],
+    "actingHints": [
+      "Shift car gears",
+      "Play electric guitar",
+      "Point to lightning"
+    ],
+    "forbiddenWords": [
+      "Back to the Future",
+      "DeLorean"
+    ]
+  },
+  {
+    "id": "hollywood-2022-Everything Everywhere All at Once",
+    "title": "Everything Everywhere All at Once",
+    "industry": "hollywood",
+    "year": 2022,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Comedy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A laundromat owner faces a tax audit while discovering she can access the skills of alternate versions of herself across many universes.",
+    "explanationHints": [
+      "A laundromat owner faces a tax audit",
+      "while discovering she can access the skills",
+      "of alternate versions of herself across many universes"
+    ],
+    "actingHints": [
+      "Load a washer",
+      "Stick on googly eyes",
+      "Make sausage fingers"
+    ],
+    "forbiddenWords": [
+      "Everything Everywhere All at Once",
+      "Multiverse"
+    ]
+  },
+  {
+    "id": "hollywood-2001-The Lord of the Rings: The Fellowship of the Ring",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "industry": "hollywood",
+    "year": 2001,
+    "language": "English",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A small traveller inherits a dangerous piece of jewellery and sets out with companions to carry it deep into enemy territory.",
+    "explanationHints": [
+      "A small traveller inherits a dangerous piece of jewellery",
+      "and sets out with companions",
+      "to carry it deep into enemy territory"
+    ],
+    "actingHints": [
+      "Slip on jewellery",
+      "Walk barefoot",
+      "Block a bridge"
+    ],
+    "forbiddenWords": [
+      "The Lord of the Rings: The Fellowship of the Ring",
+      "Frodo"
+    ]
+  },
+  {
+    "id": "hollywood-1994-Forrest Gump",
+    "title": "Forrest Gump",
+    "industry": "hollywood",
+    "year": 1994,
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "difficulty": "Medium",
+    "plot": "An unusually fast runner tells strangers at a bus stop about his encounters with American history and his enduring love for a childhood friend.",
+    "explanationHints": [
+      "An unusually fast runner tells strangers at a bus stop",
+      "about his encounters with American history",
+      "and his enduring love for a childhood friend"
+    ],
+    "actingHints": [
+      "Offer chocolates",
+      "Run in braces",
+      "Play table tennis"
+    ],
+    "forbiddenWords": [
+      "Forrest Gump",
+      "Jenny"
+    ]
+  },
+  {
+    "id": "hollywood-2000-Cast Away",
+    "title": "Cast Away",
+    "industry": "hollywood",
+    "year": 2000,
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Adventure"
+    ],
+    "difficulty": "Medium",
+    "plot": "A delivery company employee survives a plane crash and struggles through years of isolation on an island with only an unusual companion.",
+    "explanationHints": [
+      "A delivery company employee survives a plane crash",
+      "and struggles through years of isolation",
+      "on an island with only an unusual companion"
+    ],
+    "actingHints": [
+      "Open parcels",
+      "Draw a face on a ball",
+      "Build a raft"
+    ],
+    "forbiddenWords": [
+      "Cast Away",
+      "Wilson"
+    ]
+  },
+  {
+    "id": "hollywood-1988-Big",
+    "title": "Big",
+    "industry": "hollywood",
+    "year": 1988,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A boy makes a wish at a carnival machine and wakes up in an adult body with little idea how to navigate working life.",
+    "explanationHints": [
+      "A boy makes a wish at a carnival machine",
+      "and wakes up in an adult body",
+      "with little idea how to navigate working life"
+    ],
+    "actingHints": [
+      "Insert a coin",
+      "Stretch suddenly",
+      "Play piano with feet"
+    ],
+    "forbiddenWords": [
+      "Big",
+      "Wish"
+    ]
+  },
+  {
+    "id": "hollywood-1998-Saving Private Ryan",
+    "title": "Saving Private Ryan",
+    "industry": "hollywood",
+    "year": 1998,
+    "language": "English",
+    "genres": [
+      "Historical",
+      "Action"
+    ],
+    "difficulty": "Hard",
+    "plot": "After landing in Normandy a captain leads soldiers behind enemy lines to locate a paratrooper whose brothers have been killed in combat.",
+    "explanationHints": [
+      "After landing in Normandy",
+      "a captain leads soldiers behind enemy lines",
+      "to locate a paratrooper whose brothers have been killed in combat"
+    ],
+    "actingHints": [
+      "Crawl on a beach",
+      "Open a parachute",
+      "Read military orders"
+    ],
+    "forbiddenWords": [
+      "Saving Private Ryan",
+      "War"
+    ]
+  },
+  {
+    "id": "hollywood-2002-Catch Me If You Can",
+    "title": "Catch Me If You Can",
+    "industry": "hollywood",
+    "year": 2002,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A teenager impersonates professionals and forges cheques while a determined federal investigator pursues him across several countries in the sixties.",
+    "explanationHints": [
+      "A teenager impersonates professionals and forges cheques",
+      "while a determined federal investigator",
+      "pursues him across several countries in the sixties"
+    ],
+    "actingHints": [
+      "Forge a signature",
+      "Pose as a pilot",
+      "Pass a fake cheque"
+    ],
+    "forbiddenWords": [
+      "Catch Me If You Can",
+      "Frank"
+    ]
+  },
+  {
+    "id": "hollywood-2004-The Terminal",
+    "title": "The Terminal",
+    "industry": "hollywood",
+    "year": 2004,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "difficulty": "Medium",
+    "plot": "A traveller arrives in New York during a political crisis at home and becomes stranded between borders inside a busy airport building.",
+    "explanationHints": [
+      "A traveller arrives in New York during a political crisis at home",
+      "and becomes stranded between borders",
+      "inside a busy airport building"
+    ],
+    "actingHints": [
+      "Stamp a passport",
+      "Sleep on chairs",
+      "Push luggage carts"
+    ],
+    "forbiddenWords": [
+      "The Terminal",
+      "Airport"
+    ]
+  },
+  {
+    "id": "hollywood-1995-Apollo 13",
+    "title": "Apollo 13",
+    "industry": "hollywood",
+    "year": 1995,
+    "language": "English",
+    "genres": [
+      "Historical",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "An explosion disrupts a crew’s journey to the moon and engineers on Earth must improvise to bring three astronauts safely home.",
+    "explanationHints": [
+      "An explosion disrupts a crew’s journey to the moon",
+      "and engineers on Earth must improvise",
+      "to bring three astronauts safely home"
+    ],
+    "actingHints": [
+      "Show thirteen fingers in sequence",
+      "Check oxygen",
+      "Repair a filter"
+    ],
+    "forbiddenWords": [
+      "Apollo 13",
+      "Houston"
+    ]
+  },
+  {
+    "id": "hollywood-1999-The Green Mile",
+    "title": "The Green Mile",
+    "industry": "hollywood",
+    "year": 1999,
+    "language": "English",
+    "genres": [
+      "Fantasy",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A guard overseeing condemned prisoners in the American South encounters a gentle giant with a surprising ability to relieve suffering.",
+    "explanationHints": [
+      "A guard overseeing condemned prisoners in the American South",
+      "encounters a gentle giant",
+      "with a surprising ability to relieve suffering"
+    ],
+    "actingHints": [
+      "Walk a corridor",
+      "Hold a tiny mouse",
+      "Heal with hands"
+    ],
+    "forbiddenWords": [
+      "The Green Mile",
+      "Miracle"
+    ]
+  },
+  {
+    "id": "hollywood-2009-Up",
+    "title": "Up",
+    "industry": "hollywood",
+    "year": 2009,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "An elderly widower launches his house into the sky and discovers a young stowaway on his journey to a distant waterfall.",
+    "explanationHints": [
+      "An elderly widower launches his house into the sky",
+      "and discovers a young stowaway",
+      "on his journey to a distant waterfall"
+    ],
+    "actingHints": [
+      "Inflate balloons",
+      "Walk with a cane",
+      "Salute like a scout"
+    ],
+    "forbiddenWords": [
+      "Up",
+      "Balloons"
+    ]
+  },
+  {
+    "id": "hollywood-2008-WALL-E",
+    "title": "WALL-E",
+    "industry": "hollywood",
+    "year": 2008,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Sci-Fi"
+    ],
+    "difficulty": "Medium",
+    "plot": "A lonely machine cleans an abandoned Earth and follows a sleek visitor into space after discovering an unexpected sign of life.",
+    "explanationHints": [
+      "A lonely machine cleans an abandoned Earth",
+      "and follows a sleek visitor into space",
+      "after discovering an unexpected sign of life"
+    ],
+    "actingHints": [
+      "Compress rubbish",
+      "Peer through binocular eyes",
+      "Protect a seedling"
+    ],
+    "forbiddenWords": [
+      "WALL-E",
+      "Robot"
+    ]
+  },
+  {
+    "id": "hollywood-2007-Ratatouille",
+    "title": "Ratatouille",
+    "industry": "hollywood",
+    "year": 2007,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "difficulty": "Medium",
+    "plot": "A small rodent with an extraordinary sense of taste teams up with an inexperienced kitchen worker to cook in a Paris restaurant.",
+    "explanationHints": [
+      "A small rodent with an extraordinary sense of taste",
+      "teams up with an inexperienced kitchen worker",
+      "to cook in a Paris restaurant"
+    ],
+    "actingHints": [
+      "Sniff cheese",
+      "Pull hair like reins",
+      "Taste soup"
+    ],
+    "forbiddenWords": [
+      "Ratatouille",
+      "Rat"
+    ]
+  },
+  {
+    "id": "hollywood-2015-Inside Out",
+    "title": "Inside Out",
+    "industry": "hollywood",
+    "year": 2015,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "difficulty": "Easy",
+    "plot": "A girl moves to a new city while the emotions guiding her from within struggle to manage memories and adapt to change.",
+    "explanationHints": [
+      "A girl moves to a new city",
+      "while the emotions guiding her from within",
+      "struggle to manage memories and adapt to change"
+    ],
+    "actingHints": [
+      "Switch expressions",
+      "Roll a memory ball",
+      "Operate a console"
+    ],
+    "forbiddenWords": [
+      "Inside Out",
+      "Joy"
+    ]
+  },
+  {
+    "id": "hollywood-2017-Coco",
+    "title": "Coco",
+    "industry": "hollywood",
+    "year": 2017,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "difficulty": "Easy",
+    "plot": "A boy whose family forbids music enters a world of departed relatives and searches for answers about his musical ancestry.",
+    "explanationHints": [
+      "A boy whose family forbids music",
+      "enters a world of departed relatives",
+      "and searches for answers about his musical ancestry"
+    ],
+    "actingHints": [
+      "Strum a guitar",
+      "Paint a skull",
+      "Arrange family photos"
+    ],
+    "forbiddenWords": [
+      "Coco",
+      "Mexico"
+    ]
+  },
+  {
+    "id": "hollywood-2006-Cars",
+    "title": "Cars",
+    "industry": "hollywood",
+    "year": 2006,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Sports"
+    ],
+    "difficulty": "Easy",
+    "plot": "An ambitious racing rookie takes a wrong turn and must repair a damaged road in a forgotten town before a championship event.",
+    "explanationHints": [
+      "An ambitious racing rookie takes a wrong turn",
+      "and must repair a damaged road",
+      "in a forgotten town before a championship event"
+    ],
+    "actingHints": [
+      "Turn a steering wheel",
+      "Pave a road",
+      "Cross a finish line"
+    ],
+    "forbiddenWords": [
+      "Cars",
+      "Lightning"
+    ]
+  },
+  {
+    "id": "hollywood-2004-The Incredibles",
+    "title": "The Incredibles",
+    "industry": "hollywood",
+    "year": 2004,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "A retired superhero secretly accepts a new assignment and his family must reconsider hiding their own unusual abilities in ordinary suburban life.",
+    "explanationHints": [
+      "A retired superhero secretly accepts a new assignment",
+      "and his family must reconsider hiding",
+      "their own unusual abilities in ordinary suburban life"
+    ],
+    "actingHints": [
+      "Lift a car",
+      "Stretch both arms",
+      "Disappear behind hands"
+    ],
+    "forbiddenWords": [
+      "The Incredibles",
+      "Family"
+    ]
+  },
+  {
+    "id": "hollywood-2001-Monsters, Inc.",
+    "title": "Monsters, Inc.",
+    "industry": "hollywood",
+    "year": 2001,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "difficulty": "Medium",
+    "plot": "Two workers collect children’s screams to power their city until a little girl follows them through a door into their workplace.",
+    "explanationHints": [
+      "Two workers collect children’s screams to power their city",
+      "until a little girl follows them",
+      "through a door into their workplace"
+    ],
+    "actingHints": [
+      "Open a closet",
+      "Scare a child",
+      "Fill a canister"
+    ],
+    "forbiddenWords": [
+      "Monsters, Inc.",
+      "Boo"
+    ]
+  },
+  {
+    "id": "hollywood-2013-Frozen",
+    "title": "Frozen",
+    "industry": "hollywood",
+    "year": 2013,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "difficulty": "Easy",
+    "plot": "A princess sets off with a mountain guide to find her sister whose unusual powers have trapped their kingdom in endless winter.",
+    "explanationHints": [
+      "A princess sets off with a mountain guide",
+      "to find her sister",
+      "whose unusual powers have trapped their kingdom in endless winter"
+    ],
+    "actingHints": [
+      "Shoot ice",
+      "Build a snowman",
+      "Climb a mountain"
+    ],
+    "forbiddenWords": [
+      "Frozen",
+      "Elsa"
+    ]
+  },
+  {
+    "id": "hollywood-2016-Moana",
+    "title": "Moana",
+    "industry": "hollywood",
+    "year": 2016,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "An island chief’s daughter sails beyond the reef to find a reluctant demigod and restore a precious stone to save her people.",
+    "explanationHints": [
+      "An island chief’s daughter sails beyond the reef",
+      "to find a reluctant demigod",
+      "and restore a precious stone to save her people"
+    ],
+    "actingHints": [
+      "Paddle a canoe",
+      "Cast a giant hook",
+      "Part the waves"
+    ],
+    "forbiddenWords": [
+      "Moana",
+      "Ocean"
+    ]
+  },
+  {
+    "id": "hollywood-2021-Encanto",
+    "title": "Encanto",
+    "industry": "hollywood",
+    "year": 2021,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Family"
+    ],
+    "difficulty": "Medium",
+    "plot": "The only ordinary daughter in a magical Colombian household notices cracks in their home and investigates why everyone’s gifts are in danger.",
+    "explanationHints": [
+      "The only ordinary daughter in a magical Colombian household",
+      "notices cracks in their home",
+      "and investigates why everyone’s gifts are in danger"
+    ],
+    "actingHints": [
+      "Adjust round glasses",
+      "Touch a glowing door",
+      "Spot cracks"
+    ],
+    "forbiddenWords": [
+      "Encanto",
+      "Mirabel"
+    ]
+  },
+  {
+    "id": "hollywood-2010-Tangled",
+    "title": "Tangled",
+    "industry": "hollywood",
+    "year": 2010,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Romance"
+    ],
+    "difficulty": "Medium",
+    "plot": "A sheltered young woman leaves her tower with a thief to see floating lights while trying to escape her controlling guardian.",
+    "explanationHints": [
+      "A sheltered young woman leaves her tower with a thief",
+      "to see floating lights",
+      "while trying to escape her controlling guardian"
+    ],
+    "actingHints": [
+      "Brush very long hair",
+      "Swing a frying pan",
+      "Release a lantern"
+    ],
+    "forbiddenWords": [
+      "Tangled",
+      "Rapunzel"
+    ]
+  },
+  {
+    "id": "hollywood-1991-Beauty and the Beast",
+    "title": "Beauty and the Beast",
+    "industry": "hollywood",
+    "year": 1991,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Romance"
+    ],
+    "difficulty": "Medium",
+    "plot": "A reader takes her father’s place in an enchanted castle where the frightening master and his household live under a mysterious curse.",
+    "explanationHints": [
+      "A reader takes her father’s place in an enchanted castle",
+      "where the frightening master",
+      "and his household live under a mysterious curse"
+    ],
+    "actingHints": [
+      "Read while walking",
+      "Smell a rose",
+      "Waltz with claws"
+    ],
+    "forbiddenWords": [
+      "Beauty and the Beast",
+      "Belle"
+    ]
+  },
+  {
+    "id": "hollywood-1992-Aladdin",
+    "title": "Aladdin",
+    "industry": "hollywood",
+    "year": 1992,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "difficulty": "Easy",
+    "plot": "A street thief finds a wish-granting companion inside a cave and poses as royalty to approach a princess confined to palace life.",
+    "explanationHints": [
+      "A street thief finds a wish-granting companion inside a cave",
+      "and poses as royalty",
+      "to approach a princess confined to palace life"
+    ],
+    "actingHints": [
+      "Rub a lamp",
+      "Fly on a carpet",
+      "Bow like a prince"
+    ],
+    "forbiddenWords": [
+      "Aladdin",
+      "Genie"
+    ]
+  },
+  {
+    "id": "hollywood-1998-Mulan",
+    "title": "Mulan",
+    "industry": "hollywood",
+    "year": 1998,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "A young woman secretly replaces her elderly father in the imperial army and trains alongside soldiers who believe she is a man.",
+    "explanationHints": [
+      "A young woman secretly replaces her elderly father",
+      "in the imperial army",
+      "and trains alongside soldiers who believe she is a man"
+    ],
+    "actingHints": [
+      "Cut your hair",
+      "Put on armour",
+      "Climb a pole"
+    ],
+    "forbiddenWords": [
+      "Mulan",
+      "China"
+    ]
+  },
+  {
+    "id": "hollywood-2016-Zootopia",
+    "title": "Zootopia",
+    "industry": "hollywood",
+    "year": 2016,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Mystery"
+    ],
+    "difficulty": "Medium",
+    "plot": "A rabbit determined to succeed as a police officer teams up with a sly fox to investigate missing mammals in a vast city.",
+    "explanationHints": [
+      "A rabbit determined to succeed as a police officer",
+      "teams up with a sly fox",
+      "to investigate missing mammals in a vast city"
+    ],
+    "actingHints": [
+      "Make bunny ears",
+      "Issue parking tickets",
+      "Move like a sloth"
+    ],
+    "forbiddenWords": [
+      "Zootopia",
+      "Fox"
+    ]
+  },
+  {
+    "id": "hollywood-2001-Shrek",
+    "title": "Shrek",
+    "industry": "hollywood",
+    "year": 2001,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "difficulty": "Easy",
+    "plot": "A grumpy swamp dweller makes a deal with a ruler to rescue a princess so displaced fairy tale creatures will leave his property.",
+    "explanationHints": [
+      "A grumpy swamp dweller makes a deal with a ruler",
+      "to rescue a princess",
+      "so displaced fairy tale creatures will leave his property"
+    ],
+    "actingHints": [
+      "Peel an onion",
+      "Make donkey ears",
+      "Rescue a princess"
+    ],
+    "forbiddenWords": [
+      "Shrek",
+      "Ogre"
+    ]
+  },
+  {
+    "id": "hollywood-2008-Kung Fu Panda",
+    "title": "Kung Fu Panda",
+    "industry": "hollywood",
+    "year": 2008,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Action"
+    ],
+    "difficulty": "Easy",
+    "plot": "A noodle seller’s clumsy son is unexpectedly chosen to train with legendary fighters and defend a valley against an escaped prisoner.",
+    "explanationHints": [
+      "A noodle seller’s clumsy son is unexpectedly chosen",
+      "to train with legendary fighters",
+      "and defend a valley against an escaped prisoner"
+    ],
+    "actingHints": [
+      "Eat noodles",
+      "Pat a big belly",
+      "Strike a martial pose"
+    ],
+    "forbiddenWords": [
+      "Kung Fu Panda",
+      "Po"
+    ]
+  },
+  {
+    "id": "hollywood-2005-Madagascar",
+    "title": "Madagascar",
+    "industry": "hollywood",
+    "year": 2005,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "Four animals raised in a New York zoo end up on an island where they must learn to live beyond captivity.",
+    "explanationHints": [
+      "Four animals raised in a New York zoo",
+      "end up on an island",
+      "where they must learn to live beyond captivity"
+    ],
+    "actingHints": [
+      "Prance like a zebra",
+      "Stretch a giraffe neck",
+      "Dance like a lemur"
+    ],
+    "forbiddenWords": [
+      "Madagascar",
+      "Zoo"
+    ]
+  },
+  {
+    "id": "hollywood-2010-How to Train Your Dragon",
+    "title": "How to Train Your Dragon",
+    "industry": "hollywood",
+    "year": 2010,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A young Viking secretly befriends a wounded flying creature and begins to question his village’s lifelong battle against its airborne enemies.",
+    "explanationHints": [
+      "A young Viking secretly befriends a wounded flying creature",
+      "and begins to question",
+      "his village’s lifelong battle against its airborne enemies"
+    ],
+    "actingHints": [
+      "Repair a tail",
+      "Offer a fish",
+      "Spread giant wings"
+    ],
+    "forbiddenWords": [
+      "How to Train Your Dragon",
+      "Toothless"
+    ]
+  },
+  {
+    "id": "hollywood-2010-Despicable Me",
+    "title": "Despicable Me",
+    "industry": "hollywood",
+    "year": 2010,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "difficulty": "Medium",
+    "plot": "A villain planning to steal the moon adopts three sisters as part of a scheme that unexpectedly changes his daily routine.",
+    "explanationHints": [
+      "A villain planning to steal the moon",
+      "adopts three sisters as part of a scheme",
+      "that unexpectedly changes his daily routine"
+    ],
+    "actingHints": [
+      "Shrink the moon",
+      "Line up three children",
+      "Command tiny helpers"
+    ],
+    "forbiddenWords": [
+      "Despicable Me",
+      "Gru"
+    ]
+  },
+  {
+    "id": "hollywood-2015-Minions",
+    "title": "Minions",
+    "industry": "hollywood",
+    "year": 2015,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "difficulty": "Easy",
+    "plot": "Three little yellow creatures leave their isolated community to look for a wicked leader and land in a plot involving British royalty.",
+    "explanationHints": [
+      "Three little yellow creatures leave their isolated community",
+      "to look for a wicked leader",
+      "and land in a plot involving British royalty"
+    ],
+    "actingHints": [
+      "Put on goggles",
+      "Peel a banana",
+      "Steal a crown"
+    ],
+    "forbiddenWords": [
+      "Minions",
+      "Banana"
+    ]
+  },
+  {
+    "id": "hollywood-2002-Ice Age",
+    "title": "Ice Age",
+    "industry": "hollywood",
+    "year": 2002,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A mammoth and a talkative sloth travel with a dangerous predator to return a human infant as herds migrate away from the cold.",
+    "explanationHints": [
+      "A mammoth and a talkative sloth travel with a dangerous predator",
+      "to return a human infant",
+      "as herds migrate away from the cold"
+    ],
+    "actingHints": [
+      "Make a trunk",
+      "Chase an acorn",
+      "Slide on snow"
+    ],
+    "forbiddenWords": [
+      "Ice Age",
+      "Mammoth"
+    ]
+  },
+  {
+    "id": "hollywood-2017-The Boss Baby",
+    "title": "The Boss Baby",
+    "industry": "hollywood",
+    "year": 2017,
+    "language": "English",
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "difficulty": "Medium",
+    "plot": "A boy discovers that his new little brother wears a suit and conducts secret business in a competition involving adorable puppies.",
+    "explanationHints": [
+      "A boy discovers that his new little brother",
+      "wears a suit and conducts secret business",
+      "in a competition involving adorable puppies"
+    ],
+    "actingHints": [
+      "Suck a pacifier",
+      "Carry a briefcase",
+      "Chair a meeting"
+    ],
+    "forbiddenWords": [
+      "The Boss Baby",
+      "Suit"
+    ]
+  },
+  {
+    "id": "hollywood-2002-Spider-Man",
+    "title": "Spider-Man",
+    "industry": "hollywood",
+    "year": 2002,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "difficulty": "Easy",
+    "plot": "A shy student develops extraordinary abilities after a laboratory bite and must balance everyday troubles with protecting New York from a dangerous foe.",
+    "explanationHints": [
+      "A shy student develops extraordinary abilities after a laboratory bite",
+      "and must balance everyday troubles",
+      "with protecting New York from a dangerous foe"
+    ],
+    "actingHints": [
+      "Shoot webs",
+      "Climb a wall",
+      "Hang upside down"
+    ],
+    "forbiddenWords": [
+      "Spider-Man",
+      "Peter"
+    ]
+  },
+  {
+    "id": "hollywood-2008-Iron Man",
+    "title": "Iron Man",
+    "industry": "hollywood",
+    "year": 2008,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "difficulty": "Easy",
+    "plot": "A wealthy weapons designer is captured abroad and secretly builds powered armour to escape and reconsider how his inventions are used.",
+    "explanationHints": [
+      "A wealthy weapons designer is captured abroad",
+      "and secretly builds powered armour",
+      "to escape and reconsider how his inventions are used"
+    ],
+    "actingHints": [
+      "Hammer metal",
+      "Point glowing palms",
+      "Fly with boots"
+    ],
+    "forbiddenWords": [
+      "Iron Man",
+      "Stark"
+    ]
+  },
+  {
+    "id": "hollywood-2012-The Avengers",
+    "title": "The Avengers",
+    "industry": "hollywood",
+    "year": 2012,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "difficulty": "Easy",
+    "plot": "A secret agency brings together powerful heroes who must overcome their differences to stop an invasion through a portal over New York.",
+    "explanationHints": [
+      "A secret agency brings together powerful heroes",
+      "who must overcome their differences",
+      "to stop an invasion through a portal over New York"
+    ],
+    "actingHints": [
+      "Gather a team",
+      "Throw a shield",
+      "Smash the floor"
+    ],
+    "forbiddenWords": [
+      "The Avengers",
+      "Loki"
+    ]
+  },
+  {
+    "id": "hollywood-2018-Black Panther",
+    "title": "Black Panther",
+    "industry": "hollywood",
+    "year": 2018,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "difficulty": "Easy",
+    "plot": "A young ruler returns to his technologically advanced African homeland where a challenger questions his claim to power and his country’s isolation.",
+    "explanationHints": [
+      "A young ruler returns to his technologically advanced African homeland",
+      "where a challenger questions",
+      "his claim to power and his country’s isolation"
+    ],
+    "actingHints": [
+      "Cross fists on chest",
+      "Extend claws",
+      "Drink a potion"
+    ],
+    "forbiddenWords": [
+      "Black Panther",
+      "Wakanda"
+    ]
+  },
+  {
+    "id": "hollywood-2016-Doctor Strange",
+    "title": "Doctor Strange",
+    "industry": "hollywood",
+    "year": 2016,
+    "language": "English",
+    "genres": [
+      "Fantasy",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "A brilliant surgeon loses precision in his hands and journeys to a hidden school where he discovers ways to bend reality.",
+    "explanationHints": [
+      "A brilliant surgeon loses precision in his hands",
+      "and journeys to a hidden school",
+      "where he discovers ways to bend reality"
+    ],
+    "actingHints": [
+      "Perform surgery",
+      "Tremble with both hands",
+      "Draw a portal"
+    ],
+    "forbiddenWords": [
+      "Doctor Strange",
+      "Magic"
+    ]
+  },
+  {
+    "id": "hollywood-2011-Thor",
+    "title": "Thor",
+    "industry": "hollywood",
+    "year": 2011,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "difficulty": "Easy",
+    "plot": "A reckless prince is stripped of his powers and sent to Earth where he must learn humility while his brother pursues the throne.",
+    "explanationHints": [
+      "A reckless prince is stripped of his powers",
+      "and sent to Earth",
+      "where he must learn humility while his brother pursues the throne"
+    ],
+    "actingHints": [
+      "Lift a heavy hammer",
+      "Summon thunder",
+      "Point to the sky"
+    ],
+    "forbiddenWords": [
+      "Thor",
+      "Hammer"
+    ]
+  },
+  {
+    "id": "hollywood-2014-Guardians of the Galaxy",
+    "title": "Guardians of the Galaxy",
+    "industry": "hollywood",
+    "year": 2014,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Comedy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A thief steals a mysterious orb and joins a group of unlikely outlaws to keep it away from a powerful fanatic.",
+    "explanationHints": [
+      "A thief steals a mysterious orb",
+      "and joins a group of unlikely outlaws",
+      "to keep it away from a powerful fanatic"
+    ],
+    "actingHints": [
+      "Dance with headphones",
+      "Carry an orb",
+      "Grow like a tree"
+    ],
+    "forbiddenWords": [
+      "Guardians of the Galaxy",
+      "Groot"
+    ]
+  },
+  {
+    "id": "hollywood-2016-Deadpool",
+    "title": "Deadpool",
+    "industry": "hollywood",
+    "year": 2016,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Action"
+    ],
+    "difficulty": "Easy",
+    "plot": "A mercenary undergoes a painful experiment to treat cancer and hunts the man responsible for his new healing powers and altered appearance.",
+    "explanationHints": [
+      "A mercenary undergoes a painful experiment to treat cancer",
+      "and hunts the man responsible",
+      "for his new healing powers and altered appearance"
+    ],
+    "actingHints": [
+      "Draw twin swords",
+      "Heal a hand",
+      "Address an audience"
+    ],
+    "forbiddenWords": [
+      "Deadpool",
+      "Wade"
+    ]
+  },
+  {
+    "id": "hollywood-2017-Logan",
+    "title": "Logan",
+    "industry": "hollywood",
+    "year": 2017,
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "An ageing mutant cares for an ailing mentor near the border when a girl with familiar abilities needs protection from ruthless pursuers.",
+    "explanationHints": [
+      "An ageing mutant cares for an ailing mentor near the border",
+      "when a girl with familiar abilities",
+      "needs protection from ruthless pursuers"
+    ],
+    "actingHints": [
+      "Drive a limo",
+      "Extend three blades",
+      "Shield a girl"
+    ],
+    "forbiddenWords": [
+      "Logan",
+      "Wolverine"
+    ]
+  },
+  {
+    "id": "hollywood-2005-Batman Begins",
+    "title": "Batman Begins",
+    "industry": "hollywood",
+    "year": 2005,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "difficulty": "Medium",
+    "plot": "A wealthy orphan trains abroad and returns to his crime-ridden city determined to use fear against those who prey on others.",
+    "explanationHints": [
+      "A wealthy orphan trains abroad",
+      "and returns to his crime-ridden city",
+      "determined to use fear against those who prey on others"
+    ],
+    "actingHints": [
+      "Train on ice",
+      "Fear flying bats",
+      "Pull on a cowl"
+    ],
+    "forbiddenWords": [
+      "Batman Begins",
+      "Bruce"
+    ]
+  },
+  {
+    "id": "hollywood-2013-Man of Steel",
+    "title": "Man of Steel",
+    "industry": "hollywood",
+    "year": 2013,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "A child from a dying planet grows up on a farm and must reveal his powers when survivors from his birthplace arrive on Earth.",
+    "explanationHints": [
+      "A child from a dying planet grows up on a farm",
+      "and must reveal his powers",
+      "when survivors from his birthplace arrive on Earth"
+    ],
+    "actingHints": [
+      "Rock a spaceship",
+      "Lift a bus",
+      "Shoot eye beams"
+    ],
+    "forbiddenWords": [
+      "Man of Steel",
+      "Superman"
+    ]
+  },
+  {
+    "id": "hollywood-2017-Wonder Woman",
+    "title": "Wonder Woman",
+    "industry": "hollywood",
+    "year": 2017,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "difficulty": "Medium",
+    "plot": "A warrior raised on an isolated island follows a pilot into a global conflict believing a divine enemy is behind the fighting.",
+    "explanationHints": [
+      "A warrior raised on an isolated island",
+      "follows a pilot into a global conflict",
+      "believing a divine enemy is behind the fighting"
+    ],
+    "actingHints": [
+      "Cross arm guards",
+      "Throw a lasso",
+      "Charge across trenches"
+    ],
+    "forbiddenWords": [
+      "Wonder Woman",
+      "Diana"
+    ]
+  },
+  {
+    "id": "hollywood-2018-Aquaman",
+    "title": "Aquaman",
+    "industry": "hollywood",
+    "year": 2018,
+    "language": "English",
+    "genres": [
+      "Fantasy",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A lighthouse keeper’s son must confront his underwater heritage to prevent a struggle for the throne from becoming a war with the surface.",
+    "explanationHints": [
+      "A lighthouse keeper’s son must confront his underwater heritage",
+      "to prevent a struggle for the throne",
+      "from becoming a war with the surface"
+    ],
+    "actingHints": [
+      "Swim like a dolphin",
+      "Raise a trident",
+      "Talk to fish"
+    ],
+    "forbiddenWords": [
+      "Aquaman",
+      "Atlantis"
+    ]
+  },
+  {
+    "id": "hollywood-2023-The Flash",
+    "title": "The Flash",
+    "industry": "hollywood",
+    "year": 2023,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "A superfast hero travels into his childhood to prevent a family tragedy and returns to a world where familiar allies are missing.",
+    "explanationHints": [
+      "A superfast hero travels into his childhood",
+      "to prevent a family tragedy",
+      "and returns to a world where familiar allies are missing"
+    ],
+    "actingHints": [
+      "Sprint in place",
+      "Reverse a clock",
+      "Meet your double"
+    ],
+    "forbiddenWords": [
+      "The Flash",
+      "Speed"
+    ]
+  },
+  {
+    "id": "hollywood-1978-Superman",
+    "title": "Superman",
+    "industry": "hollywood",
+    "year": 1978,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "difficulty": "Easy",
+    "plot": "A reporter hides extraordinary powers behind glasses while a criminal mastermind prepares a disaster that could reshape the American coastline.",
+    "explanationHints": [
+      "A reporter hides extraordinary powers behind glasses",
+      "while a criminal mastermind prepares",
+      "a disaster that could reshape the American coastline"
+    ],
+    "actingHints": [
+      "Remove glasses",
+      "Rip open a shirt",
+      "Fly fist first"
+    ],
+    "forbiddenWords": [
+      "Superman",
+      "Clark"
+    ]
+  },
+  {
+    "id": "hollywood-1997-Men in Black",
+    "title": "Men in Black",
+    "industry": "hollywood",
+    "year": 1997,
+    "language": "English",
+    "genres": [
+      "Comedy",
+      "Sci-Fi"
+    ],
+    "difficulty": "Medium",
+    "plot": "A streetwise policeman joins a secret agency that monitors extraterrestrials living on Earth and erases witnesses’ memories after unusual encounters.",
+    "explanationHints": [
+      "A streetwise policeman joins a secret agency",
+      "that monitors extraterrestrials living on Earth",
+      "and erases witnesses’ memories after unusual encounters"
+    ],
+    "actingHints": [
+      "Straighten a tie",
+      "Flash a pen",
+      "Put on dark glasses"
+    ],
+    "forbiddenWords": [
+      "Men in Black",
+      "Aliens"
+    ]
+  },
+  {
+    "id": "hollywood-1996-Independence Day",
+    "title": "Independence Day",
+    "industry": "hollywood",
+    "year": 1996,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "Massive spacecraft hover over major cities and a pilot joins a computer expert to fight back against a devastating invasion in July.",
+    "explanationHints": [
+      "Massive spacecraft hover over major cities",
+      "and a pilot joins a computer expert",
+      "to fight back against a devastating invasion in July"
+    ],
+    "actingHints": [
+      "Look at a saucer",
+      "Fly a fighter jet",
+      "Upload a file"
+    ],
+    "forbiddenWords": [
+      "Independence Day",
+      "Invasion"
+    ]
+  },
+  {
+    "id": "hollywood-1998-Armageddon",
+    "title": "Armageddon",
+    "industry": "hollywood",
+    "year": 1998,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "difficulty": "Hard",
+    "plot": "Oil drillers undergo astronaut training after scientists discover a huge asteroid that must be split apart before it reaches Earth.",
+    "explanationHints": [
+      "Oil drillers undergo astronaut training",
+      "after scientists discover a huge asteroid",
+      "that must be split apart before it reaches Earth"
+    ],
+    "actingHints": [
+      "Drill into rock",
+      "Walk in a spacesuit",
+      "Split a boulder"
+    ],
+    "forbiddenWords": [
+      "Armageddon",
+      "Asteroid"
+    ]
+  },
+  {
+    "id": "hollywood-1998-Deep Impact",
+    "title": "Deep Impact",
+    "industry": "hollywood",
+    "year": 1998,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A reporter uncovers a government secret about an approaching comet while astronauts prepare a mission to avert a worldwide catastrophe.",
+    "explanationHints": [
+      "A reporter uncovers a government secret about an approaching comet",
+      "while astronauts prepare a mission",
+      "to avert a worldwide catastrophe"
+    ],
+    "actingHints": [
+      "Hold a press mic",
+      "Look through a telescope",
+      "Flee a giant wave"
+    ],
+    "forbiddenWords": [
+      "Deep Impact",
+      "Comet"
+    ]
+  },
+  {
+    "id": "hollywood-2004-The Day After Tomorrow",
+    "title": "The Day After Tomorrow",
+    "industry": "hollywood",
+    "year": 2004,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "difficulty": "Hard",
+    "plot": "A climate scientist heads north to rescue his son as extreme storms bring sudden freezing conditions to much of the Northern Hemisphere.",
+    "explanationHints": [
+      "A climate scientist heads north to rescue his son",
+      "as extreme storms bring sudden freezing conditions",
+      "to much of the Northern Hemisphere"
+    ],
+    "actingHints": [
+      "Measure temperature",
+      "Trudge through snow",
+      "Burn books"
+    ],
+    "forbiddenWords": [
+      "The Day After Tomorrow",
+      "Climate"
+    ]
+  },
+  {
+    "id": "hollywood-2009-2012",
+    "title": "2012",
+    "industry": "hollywood",
+    "year": 2009,
+    "language": "English",
+    "genres": [
+      "Sci-Fi",
+      "Adventure"
+    ],
+    "difficulty": "Easy",
+    "plot": "A struggling writer races to save his family as violent geological changes threaten civilisation and governments prepare enormous secret vessels for survivors.",
+    "explanationHints": [
+      "A struggling writer races to save his family",
+      "as violent geological changes threaten civilisation",
+      "and governments prepare enormous secret vessels for survivors"
+    ],
+    "actingHints": [
+      "Show calendar years",
+      "Jump a collapsing road",
+      "Board an ark"
+    ],
+    "forbiddenWords": [
+      "2012",
+      "Disaster"
+    ]
+  },
+  {
+    "id": "hollywood-2015-San Andreas",
+    "title": "San Andreas",
+    "industry": "hollywood",
+    "year": 2015,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "difficulty": "Medium",
+    "plot": "A rescue pilot and his estranged wife search for their daughter in California as a series of powerful earthquakes tears cities apart.",
+    "explanationHints": [
+      "A rescue pilot and his estranged wife",
+      "search for their daughter in California",
+      "as a series of powerful earthquakes tears cities apart"
+    ],
+    "actingHints": [
+      "Fly a helicopter",
+      "Shake the ground",
+      "Rescue a swimmer"
+    ],
+    "forbiddenWords": [
+      "San Andreas",
+      "Earthquake"
+    ]
+  },
+  {
+    "id": "hollywood-1996-Twister",
+    "title": "Twister",
+    "industry": "hollywood",
+    "year": 1996,
+    "language": "English",
+    "genres": [
+      "Adventure",
+      "Action"
+    ],
+    "difficulty": "Hard",
+    "plot": "Two storm researchers on the verge of divorce chase violent weather across Oklahoma to deploy sensors inside a dangerous rotating column of air.",
+    "explanationHints": [
+      "Two storm researchers on the verge of divorce",
+      "chase violent weather across Oklahoma",
+      "to deploy sensors inside a dangerous rotating column of air"
+    ],
+    "actingHints": [
+      "Spin a finger",
+      "Release sensors",
+      "Watch a flying cow"
+    ],
+    "forbiddenWords": [
+      "Twister",
+      "Tornado"
+    ]
+  },
+  {
+    "id": "hollywood-1994-Speed",
+    "title": "Speed",
+    "industry": "hollywood",
+    "year": 1994,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "difficulty": "Easy",
+    "plot": "A police officer boards a city bus that will explode if its driver slows below a certain limit after a bomber activates his device.",
+    "explanationHints": [
+      "A police officer boards a city bus",
+      "that will explode if its driver",
+      "slows below a certain limit after a bomber activates his device"
+    ],
+    "actingHints": [
+      "Drive a bus",
+      "Check a speedometer",
+      "Jump a road gap"
+    ],
+    "forbiddenWords": [
+      "Speed",
+      "Bus"
+    ]
+  },
+  {
+    "id": "hollywood-1988-Die Hard",
+    "title": "Die Hard",
+    "industry": "hollywood",
+    "year": 1988,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "A visiting New York cop gets trapped in an office tower when armed men take hostages during his wife’s Christmas party.",
+    "explanationHints": [
+      "A visiting New York cop gets trapped in an office tower",
+      "when armed men take hostages",
+      "during his wife’s Christmas party"
+    ],
+    "actingHints": [
+      "Crawl through vents",
+      "Tiptoe on glass",
+      "Use a walkie-talkie"
+    ],
+    "forbiddenWords": [
+      "Die Hard",
+      "Tower"
+    ]
+  },
+  {
+    "id": "hollywood-2014-John Wick",
+    "title": "John Wick",
+    "industry": "hollywood",
+    "year": 2014,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "difficulty": "Easy",
+    "plot": "A retired assassin returns to a dangerous underworld after intruders steal his car and destroy a precious reminder of his late wife.",
+    "explanationHints": [
+      "A retired assassin returns to a dangerous underworld",
+      "after intruders steal his car",
+      "and destroy a precious reminder of his late wife"
+    ],
+    "actingHints": [
+      "Pet a puppy",
+      "Steal car keys",
+      "Reload quickly"
+    ],
+    "forbiddenWords": [
+      "John Wick",
+      "Dog"
+    ]
+  },
+  {
+    "id": "hollywood-2008-Taken",
+    "title": "Taken",
+    "industry": "hollywood",
+    "year": 2008,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "A retired American intelligence operative travels to Paris after hearing his daughter being abducted during a terrifying long-distance phone call.",
+    "explanationHints": [
+      "A retired American intelligence operative travels to Paris",
+      "after hearing his daughter being abducted",
+      "during a terrifying long-distance phone call"
+    ],
+    "actingHints": [
+      "Listen to a threat",
+      "Hide beneath a bed",
+      "Trace a call"
+    ],
+    "forbiddenWords": [
+      "Taken",
+      "Kidnap"
+    ]
+  },
+  {
+    "id": "hollywood-1996-Mission: Impossible",
+    "title": "Mission: Impossible",
+    "industry": "hollywood",
+    "year": 1996,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "An agent suspected of betraying his team goes on the run and plans a daring break-in to uncover the real traitor.",
+    "explanationHints": [
+      "An agent suspected of betraying his team",
+      "goes on the run",
+      "and plans a daring break-in to uncover the real traitor"
+    ],
+    "actingHints": [
+      "Hang from cables",
+      "Catch a sweat drop",
+      "Peel off a face"
+    ],
+    "forbiddenWords": [
+      "Mission: Impossible",
+      "Ethan"
+    ]
+  },
+  {
+    "id": "hollywood-1986-Top Gun",
+    "title": "Top Gun",
+    "industry": "hollywood",
+    "year": 1986,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Romance"
+    ],
+    "difficulty": "Easy",
+    "plot": "A talented but reckless naval aviator joins an elite fighter school where fierce competition and a new romance test his confidence.",
+    "explanationHints": [
+      "A talented but reckless naval aviator",
+      "joins an elite fighter school",
+      "where fierce competition and a new romance test his confidence"
+    ],
+    "actingHints": [
+      "Wear aviators",
+      "Signal takeoff",
+      "Play volleyball"
+    ],
+    "forbiddenWords": [
+      "Top Gun",
+      "Maverick"
+    ]
+  },
+  {
+    "id": "hollywood-2022-Top Gun: Maverick",
+    "title": "Top Gun: Maverick",
+    "industry": "hollywood",
+    "year": 2022,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "difficulty": "Medium",
+    "plot": "An experienced test pilot returns to train young aviators for a dangerous mission including the son of his late flying partner.",
+    "explanationHints": [
+      "An experienced test pilot returns to train young aviators",
+      "for a dangerous mission",
+      "including the son of his late flying partner"
+    ],
+    "actingHints": [
+      "Ride beside a jet",
+      "Teach a class",
+      "Fly through a canyon"
+    ],
+    "forbiddenWords": [
+      "Top Gun: Maverick",
+      "Rooster"
+    ]
+  },
+  {
+    "id": "hollywood-2001-The Fast and the Furious",
+    "title": "The Fast and the Furious",
+    "industry": "hollywood",
+    "year": 2001,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "difficulty": "Medium",
+    "plot": "An undercover officer enters the world of street racing to investigate truck robberies but grows close to the crew he suspects.",
+    "explanationHints": [
+      "An undercover officer enters the world of street racing",
+      "to investigate truck robberies",
+      "but grows close to the crew he suspects"
+    ],
+    "actingHints": [
+      "Rev an engine",
+      "Start a street race",
+      "Climb onto a truck"
+    ],
+    "forbiddenWords": [
+      "The Fast and the Furious",
+      "Dom"
+    ]
+  },
+  {
+    "id": "hollywood-2015-Furious 7",
+    "title": "Furious 7",
+    "industry": "hollywood",
+    "year": 2015,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "difficulty": "Hard",
+    "plot": "A team of drivers faces a vengeful enemy while trying to rescue a hacker who created a powerful global tracking system.",
+    "explanationHints": [
+      "A team of drivers faces a vengeful enemy",
+      "while trying to rescue a hacker",
+      "who created a powerful global tracking system"
+    ],
+    "actingHints": [
+      "Parachute a car",
+      "Jump between buildings",
+      "Drive separate ways"
+    ],
+    "forbiddenWords": [
+      "Furious 7",
+      "Cars"
+    ]
+  },
+  {
+    "id": "hollywood-2017-Baby Driver",
+    "title": "Baby Driver",
+    "industry": "hollywood",
+    "year": 2017,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Action"
+    ],
+    "difficulty": "Medium",
+    "plot": "A gifted getaway specialist times every turn to music and dreams of leaving crime after meeting a waitress at a diner.",
+    "explanationHints": [
+      "A gifted getaway specialist times every turn to music",
+      "and dreams of leaving crime",
+      "after meeting a waitress at a diner"
+    ],
+    "actingHints": [
+      "Insert earbuds",
+      "Tap a steering wheel",
+      "Reverse at speed"
+    ],
+    "forbiddenWords": [
+      "Baby Driver",
+      "Music"
+    ]
+  },
+  {
+    "id": "hollywood-2011-Drive",
+    "title": "Drive",
+    "industry": "hollywood",
+    "year": 2011,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A quiet stunt performer moonlights as a getaway specialist and enters a dangerous deal to help his neighbour’s recently released husband.",
+    "explanationHints": [
+      "A quiet stunt performer moonlights as a getaway specialist",
+      "and enters a dangerous deal",
+      "to help his neighbour’s recently released husband"
+    ],
+    "actingHints": [
+      "Zip a jacket",
+      "Perform a car stunt",
+      "Wait with a stopwatch"
+    ],
+    "forbiddenWords": [
+      "Drive",
+      "Driver"
+    ]
+  },
+  {
+    "id": "hollywood-2003-The Italian Job",
+    "title": "The Italian Job",
+    "industry": "hollywood",
+    "year": 2003,
+    "language": "English",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "difficulty": "Hard",
+    "plot": "A crew betrayed after stealing gold in Venice regroups in Los Angeles to recover the loot using small cars and traffic tricks.",
+    "explanationHints": [
+      "A crew betrayed after stealing gold in Venice",
+      "regroups in Los Angeles",
+      "to recover the loot using small cars and traffic tricks"
+    ],
+    "actingHints": [
+      "Row in Venice",
+      "Stack gold bars",
+      "Steer a tiny car"
+    ],
+    "forbiddenWords": [
+      "The Italian Job",
+      "Gold"
+    ]
+  },
+  {
+    "id": "hollywood-2001-Ocean's Eleven",
+    "title": "Ocean's Eleven",
+    "industry": "hollywood",
+    "year": 2001,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Comedy"
+    ],
+    "difficulty": "Hard",
+    "plot": "A recently released thief gathers specialists to rob a shared vault serving three Las Vegas casinos during a major boxing match.",
+    "explanationHints": [
+      "A recently released thief gathers specialists",
+      "to rob a shared vault",
+      "serving three Las Vegas casinos during a major boxing match"
+    ],
+    "actingHints": [
+      "Show eleven",
+      "Deal cards",
+      "Crack a safe"
+    ],
+    "forbiddenWords": [
+      "Ocean's Eleven",
+      "Casino"
+    ]
+  },
+  {
+    "id": "hollywood-2013-Now You See Me",
+    "title": "Now You See Me",
+    "industry": "hollywood",
+    "year": 2013,
+    "language": "English",
+    "genres": [
+      "Mystery",
+      "Crime"
+    ],
+    "difficulty": "Hard",
+    "plot": "Four stage illusionists attract federal attention after apparently robbing a distant bank and distributing the money among members of their audience.",
+    "explanationHints": [
+      "Four stage illusionists attract federal attention",
+      "after apparently robbing a distant bank",
+      "and distributing the money among members of their audience"
+    ],
+    "actingHints": [
+      "Shuffle cards",
+      "Make cash rain",
+      "Escape handcuffs"
+    ],
+    "forbiddenWords": [
+      "Now You See Me",
+      "Magic"
+    ]
+  },
+  {
+    "id": "hollywood-2006-The Prestige",
+    "title": "The Prestige",
+    "industry": "hollywood",
+    "year": 2006,
+    "language": "English",
+    "genres": [
+      "Mystery",
+      "Drama"
+    ],
+    "difficulty": "Medium",
+    "plot": "Two rival stage magicians in London become obsessed with discovering each other’s secrets as their increasingly dangerous performances demand personal sacrifices.",
+    "explanationHints": [
+      "Two rival stage magicians in London",
+      "become obsessed with discovering each other’s secrets",
+      "as their increasingly dangerous performances demand personal sacrifices"
+    ],
+    "actingHints": [
+      "Hide a bird",
+      "Step through a door",
+      "Appear across a stage"
+    ],
+    "forbiddenWords": [
+      "The Prestige",
+      "Trick"
+    ]
+  },
+  {
+    "id": "hollywood-2000-Memento",
+    "title": "Memento",
+    "industry": "hollywood",
+    "year": 2000,
+    "language": "English",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "difficulty": "Hard",
+    "plot": "A man unable to form new memories uses photographs and tattoos to investigate the attack that shattered his life and killed his wife.",
+    "explanationHints": [
+      "A man unable to form new memories",
+      "uses photographs and tattoos",
+      "to investigate the attack that shattered his life and killed his wife"
+    ],
+    "actingHints": [
+      "Shake a photo",
+      "Read arm tattoos",
+      "Forget mid-step"
+    ],
+    "forbiddenWords": [
+      "Memento",
+      "Memory"
+    ]
+  },
+  {
+    "id": "hollywood-2010-Shutter Island",
+    "title": "Shutter Island",
+    "industry": "hollywood",
+    "year": 2010,
+    "language": "English",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "Two federal marshals investigate a missing patient at an isolated psychiatric institution as a violent storm cuts off their route back.",
+    "explanationHints": [
+      "Two federal marshals investigate a missing patient",
+      "at an isolated psychiatric institution",
+      "as a violent storm cuts off their route back"
+    ],
+    "actingHints": [
+      "Show a badge",
+      "Row through fog",
+      "Climb a lighthouse"
+    ],
+    "forbiddenWords": [
+      "Shutter Island",
+      "Asylum"
+    ]
+  },
+  {
+    "id": "hollywood-2014-Gone Girl",
+    "title": "Gone Girl",
+    "industry": "hollywood",
+    "year": 2014,
+    "language": "English",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "difficulty": "Medium",
+    "plot": "A woman disappears on her wedding anniversary and intense media scrutiny turns suspicion towards her husband as details of their marriage emerge.",
+    "explanationHints": [
+      "A woman disappears on her wedding anniversary",
+      "and intense media scrutiny turns suspicion",
+      "towards her husband as details of their marriage emerge"
+    ],
+    "actingHints": [
+      "Find an empty bed",
+      "Smile for reporters",
+      "Follow a treasure clue"
+    ],
+    "forbiddenWords": [
+      "Gone Girl",
+      "Amy"
+    ]
+  },
+  {
+    "id": "hollywood-2019-Knives Out",
+    "title": "Knives Out",
+    "industry": "hollywood",
+    "year": 2019,
+    "language": "English",
+    "genres": [
+      "Mystery",
+      "Comedy"
+    ],
+    "difficulty": "Medium",
+    "plot": "A private detective questions an eccentric family after a wealthy mystery writer dies following a tense celebration at his country mansion.",
+    "explanationHints": [
+      "A private detective questions an eccentric family",
+      "after a wealthy mystery writer dies",
+      "following a tense celebration at his country mansion"
+    ],
+    "actingHints": [
+      "Cut a birthday cake",
+      "Inspect a blade",
+      "Question relatives"
+    ],
+    "forbiddenWords": [
+      "Knives Out",
+      "Detective"
+    ]
+  },
+  {
+    "id": "hollywood-1995-Se7en",
+    "title": "Se7en",
+    "industry": "hollywood",
+    "year": 1995,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Mystery"
+    ],
+    "difficulty": "Hard",
+    "plot": "A veteran detective nearing retirement joins a younger partner to investigate killings inspired by a familiar list of deadly human failings.",
+    "explanationHints": [
+      "A veteran detective nearing retirement joins a younger partner",
+      "to investigate killings inspired by",
+      "a familiar list of deadly human failings"
+    ],
+    "actingHints": [
+      "Count seven",
+      "Inspect a crime scene",
+      "Open a box"
+    ],
+    "forbiddenWords": [
+      "Se7en",
+      "Sins"
+    ]
+  },
+  {
+    "id": "hollywood-1999-Fight Club",
+    "title": "Fight Club",
+    "industry": "hollywood",
+    "year": 1999,
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "difficulty": "Easy",
+    "plot": "An exhausted office worker meets a charismatic soap salesman and the two create a secret gathering where men release frustration through violence.",
+    "explanationHints": [
+      "An exhausted office worker meets a charismatic soap salesman",
+      "and the two create a secret gathering",
+      "where men release frustration through violence"
+    ],
+    "actingHints": [
+      "Rub soap",
+      "Shadowbox",
+      "Signal silence"
+    ],
+    "forbiddenWords": [
+      "Fight Club",
+      "Tyler"
+    ]
+  },
+  {
+    "id": "hollywood-1994-Pulp Fiction",
+    "title": "Pulp Fiction",
+    "industry": "hollywood",
+    "year": 1994,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "Two hitmen retrieve a valuable briefcase while a boxer breaks an agreement in a series of intersecting Los Angeles crime stories.",
+    "explanationHints": [
+      "Two hitmen retrieve a valuable briefcase",
+      "while a boxer breaks an agreement",
+      "in a series of intersecting Los Angeles crime stories"
+    ],
+    "actingHints": [
+      "Open a glowing case",
+      "Twist on a dance floor",
+      "Eat a burger"
+    ],
+    "forbiddenWords": [
+      "Pulp Fiction",
+      "Hitmen"
+    ]
+  },
+  {
+    "id": "hollywood-2006-The Departed",
+    "title": "The Departed",
+    "industry": "hollywood",
+    "year": 2006,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "difficulty": "Hard",
+    "plot": "An undercover officer infiltrates a Boston gang while a criminal informant inside the police tries to uncover the identity of his counterpart.",
+    "explanationHints": [
+      "An undercover officer infiltrates a Boston gang",
+      "while a criminal informant inside the police",
+      "tries to uncover the identity of his counterpart"
+    ],
+    "actingHints": [
+      "Conceal a wire",
+      "Exchange envelopes",
+      "Search for a mole"
+    ],
+    "forbiddenWords": [
+      "The Departed",
+      "Boston"
+    ]
+  },
+  {
+    "id": "hollywood-1990-Goodfellas",
+    "title": "Goodfellas",
+    "industry": "hollywood",
+    "year": 1990,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A young New Yorker fascinated by neighbourhood gangsters rises through organised crime as friendship and loyalty come under increasing pressure.",
+    "explanationHints": [
+      "A young New Yorker fascinated by neighbourhood gangsters",
+      "rises through organised crime",
+      "as friendship and loyalty come under increasing pressure"
+    ],
+    "actingHints": [
+      "Carry a restaurant table",
+      "Slice garlic thinly",
+      "Watch a helicopter"
+    ],
+    "forbiddenWords": [
+      "Goodfellas",
+      "Mob"
+    ]
+  },
+  {
+    "id": "hollywood-2013-The Wolf of Wall Street",
+    "title": "The Wolf of Wall Street",
+    "industry": "hollywood",
+    "year": 2013,
+    "language": "English",
+    "genres": [
+      "Crime",
+      "Comedy"
+    ],
+    "difficulty": "Hard",
+    "plot": "An ambitious broker builds a fortune selling questionable investments while extravagant parties and financial crimes draw the attention of federal investigators.",
+    "explanationHints": [
+      "An ambitious broker builds a fortune selling questionable investments",
+      "while extravagant parties and financial crimes",
+      "draw the attention of federal investigators"
+    ],
+    "actingHints": [
+      "Sell a pen",
+      "Beat your chest",
+      "Throw banknotes"
+    ],
+    "forbiddenWords": [
+      "The Wolf of Wall Street",
+      "Stocks"
+    ]
+  },
+  {
+    "id": "hollywood-2010-The Social Network",
+    "title": "The Social Network",
+    "industry": "hollywood",
+    "year": 2010,
+    "language": "English",
+    "genres": [
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A Harvard student builds a website connecting classmates and its explosive growth leads to bitter disputes over ownership and friendship.",
+    "explanationHints": [
+      "A Harvard student builds a website connecting classmates",
+      "and its explosive growth leads",
+      "to bitter disputes over ownership and friendship"
+    ],
+    "actingHints": [
+      "Code on a laptop",
+      "Click a friend request",
+      "Sign legal papers"
+    ],
+    "forbiddenWords": [
+      "The Social Network",
+      "Facebook"
+    ]
+  },
+  {
+    "id": "hollywood-2004-Eternal Sunshine of the Spotless Mind",
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "industry": "hollywood",
+    "year": 2004,
+    "language": "English",
+    "genres": [
+      "Romance",
+      "Sci-Fi"
+    ],
+    "difficulty": "Hard",
+    "plot": "A heartbroken man undergoes a procedure to erase a failed relationship but reliving their shared moments makes him question his decision.",
+    "explanationHints": [
+      "A heartbroken man undergoes a procedure to erase a failed relationship",
+      "but reliving their shared moments",
+      "makes him question his decision"
+    ],
+    "actingHints": [
+      "Erase a drawing",
+      "Attach head wires",
+      "Hide a memory"
+    ],
+    "forbiddenWords": [
+      "Eternal Sunshine of the Spotless Mind",
+      "Clementine"
+    ]
+  },
+  {
+    "id": "hollywood-2008-The Curious Case of Benjamin Button",
+    "title": "The Curious Case of Benjamin Button",
+    "industry": "hollywood",
+    "year": 2008,
+    "language": "English",
+    "genres": [
+      "Fantasy",
+      "Romance"
+    ],
+    "difficulty": "Hard",
+    "plot": "A child born with the appearance of an elderly man grows younger over the decades while the woman he loves ages normally.",
+    "explanationHints": [
+      "A child born with the appearance of an elderly man",
+      "grows younger over the decades",
+      "while the woman he loves ages normally"
+    ],
+    "actingHints": [
+      "Shuffle with a cane",
+      "Straighten your back",
+      "Shrink into a baby"
+    ],
+    "forbiddenWords": [
+      "The Curious Case of Benjamin Button",
+      "Age"
+    ]
+  },
+  {
+    "id": "hollywood-1975-One Flew Over the Cuckoo's Nest",
+    "title": "One Flew Over the Cuckoo's Nest",
+    "industry": "hollywood",
+    "year": 1975,
+    "language": "English",
+    "genres": [
+      "Drama"
+    ],
+    "difficulty": "Hard",
+    "plot": "A prisoner transferred to a psychiatric ward challenges the strict routines imposed by a nurse and encourages fellow patients to assert themselves.",
+    "explanationHints": [
+      "A prisoner transferred to a psychiatric ward",
+      "challenges the strict routines imposed by a nurse",
+      "and encourages fellow patients to assert themselves"
+    ],
+    "actingHints": [
+      "Fly like a bird",
+      "Dispense pills",
+      "Lead a fishing trip"
+    ],
+    "forbiddenWords": [
+      "One Flew Over the Cuckoo's Nest",
+      "Nurse"
+    ]
+  },
+  {
+    "id": "hollywood-2006-The Pursuit of Happyness",
+    "title": "The Pursuit of Happyness",
+    "industry": "hollywood",
+    "year": 2006,
+    "language": "English",
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "difficulty": "Hard",
+    "plot": "A struggling salesman competes for an unpaid brokerage training position while caring for his young son without a reliable place to sleep.",
+    "explanationHints": [
+      "A struggling salesman competes for an unpaid brokerage training position",
+      "while caring for his young son",
+      "without a reliable place to sleep"
+    ],
+    "actingHints": [
+      "Carry a scanner",
+      "Solve a puzzle cube",
+      "Sleep in a bathroom"
+    ],
+    "forbiddenWords": [
+      "The Pursuit of Happyness",
+      "Internship"
+    ]
+  }
+]
