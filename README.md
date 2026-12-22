@@ -1,4 +1,4 @@
-# Phantom Charades
+# CineFlip
 
 A mobile-first party game built with React, TypeScript, Vite, Tailwind CSS and Lucide. One player holds the phone against their forehead, facing the group. Friends act silently, explain a plot without the listed words, or alternate modes. No accounts, API keys or gameplay server are required.
 
@@ -13,7 +13,7 @@ npm run dev
 
 Open the localhost URL printed by Vite. On desktop, touch controls are the default. Press ↑ for correct, ↓ to skip and Space to pause or resume. On phones, use the settings gear to choose motion, reverse direction, audio, vibration, reduced animation, or a 30, 60, 90 or 120 second timer. Preferences, the last valid filters, the previous completed deck and your high score stay in localStorage when available. Reloading discards an active game.
 
-Choose **Let's Play**, an industry, genres, difficulty and mode. Genres match any selected value. If fewer than 30 titles match, broaden the filters. Each of three rounds has ten unique titles. Correct answers earn one point. Skips and movies left when time expires score zero. Open Advanced settings to change genres, duration, tilt sensitivity or audio. In tilt mode, allow motion access if prompted and hold still in landscape. Pass the phone in the first four seconds of the seven-second break. Hold still during the last three countdown beeps. Play resumes automatically once the phone is steady. Scores appear together after round three. Expand Round breakdown to see the individual scores. Review all movies or share the score.
+Choose **Let's Play**, an industry, genres, difficulty and mode. Genres match any selected value. If fewer than 30 titles match, broaden the filters. Each of three rounds has ten unique titles. Correct answers earn one point. Skips and movies left when time expires score zero. Open Advanced settings to change genres, duration, tilt sensitivity or audio. In tilt mode, allow motion access if prompted and hold still in landscape. The same player guesses all three rounds. Take a breather during each seven-second countdown. Hold still during the last three countdown beeps. Play resumes automatically once the phone is steady. The final score earns one of nine titles, from Popcorn Expert to Ultimate CineFlip Champion. Sharing includes the score, title and game link. Expand Round breakdown to see the individual scores. Review all movies or share the score.
 
 ## Implementation
 
@@ -54,7 +54,7 @@ Fullscreen is requested on Start Game and retained through pauses and handoffs. 
 
 1. In iOS Safari and Android Chrome, open **How to Play** and try motion. Grant permission on request. Hold the screen upright in landscape facing away from you. Keep still until ready.
 2. Test both landscape directions. Tip the screen slightly towards the ceiling for correct, return upright, then towards the floor to skip. Hold a tilt to check for duplicate answers. Use reverse tilt if necessary.
-3. Deny permission and play with buttons. Check backgrounding, returning to portrait, resuming, passing the phone between rounds, sound, vibration and long titles.
+3. Deny permission and play with buttons. Check backgrounding, returning to portrait, resuming, automatic round transitions, sound, vibration and long titles.
 4. Load the production preview online, wait for the worker and reload offline. Check installation through the browser menu or Add to Home Screen where supported.
 
 Physical sensor axes, event frequency, fullscreen, orientation lock, vibration, audio and sharing depend on browser and device support. Touch controls remain available. Automated tests use synthetic inputs. The current catalogue supports every difficulty per industry with All Genres, though many individual genre combinations require widening.

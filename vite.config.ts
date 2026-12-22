@@ -7,8 +7,8 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "Phantom Charades",
-        short_name: "Phantom",
+        name: "CineFlip",
+        short_name: "CineFlip",
         theme_color: "#080712",
         background_color: "#080712",
         display: "standalone",

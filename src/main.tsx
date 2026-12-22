@@ -5,6 +5,7 @@ import {
   useEffect,
   useReducer,
 } from "react";
+import { awardFor, shareScore } from "./awards";
 import { createRoot } from "react-dom/client";
 import {
   Settings,
@@ -14,6 +15,7 @@ import {
   Timer,
   Clapperboard,
   Layers,
+  Crown,
   Trophy,
   Pause,
   ArrowDown,
@@ -110,7 +112,7 @@ function cue(p: typeof prefs, notes: number[], buzz: number | number[] = 0) {
     });
   } catch {}
 }
-const mascot = <img className="ghost" alt="Phantom" src="/ghost.svg" />;
+const mascot = <img className="ghost" alt="CineFlip ghost" src="/ghost.svg" />;
 const catalogue = Promise.all(
   ["bollywood", "hollywood"].map((x) =>
     fetch("/data/" + x + ".json").then((r) => r.json()),
@@ -457,7 +459,7 @@ function App() {
             {mascot}
           </div>
           <h1>
-            Phantom<span>Charades</span>
+            Cine<span>Flip</span>
           </h1>
           <p className="tag">Lights. Camera. Guess!</p>
           <div className="facts">
@@ -626,8 +628,9 @@ function App() {
             );
           })}
           <p>
-            Motion access lets the phone sense tilts locally. Tap Correct or
-            Skip, or use ↑ and ↓. Space pauses or resumes.
+            You guess all three rounds. Each seven-second break ends
+            automatically. Tap Correct or Skip, or use ↑ and ↓. Space pauses or
+            resumes.
           </p>
           {help ? (
             <button onClick={() => tell(false)}>Back to pause</button>
@@ -828,8 +831,8 @@ function App() {
             {settling && s.motion
               ? portrait
                 ? "Rotate your phone"
-                : "Hold steady at your forehead"
-              : "Pass the phone"}
+                : "Hold steady"
+              : "Take a breather"}
           </h2>
           {remaining > 0 ? (
             <strong key={remaining}>{remaining}</strong>
@@ -842,14 +845,12 @@ function App() {
             <button onClick={() => d({ type: "touch" })}>
               Use Touch Controls
             </button>
-          ) : (
-            <p>Next round starts automatically</p>
-          )}
+          ) : null}
         </section>
       );
     if (final) {
-      const text =
-        "I scored " + points + "/30 on Phantom Charades! " + location.origin;
+      const text = shareScore(points, location.origin);
+      const { title, message: tagline, look } = awardFor(points);
       return (
         <section className="results">
           {Array.from({ length: 35 }, (_, i) => (
@@ -862,7 +863,29 @@ function App() {
               }}
             />
           ))}
-          {mascot}
+          <div className={"reward " + look} aria-hidden="true">
+            {mascot}
+            {look === "shades" ? (
+              <svg viewBox="0 0 100 32">
+                <path
+                  fill="#17102e"
+                  stroke="#7845de"
+                  strokeWidth="3"
+                  d="M2 4 Q21 0 45 5 H55 Q79 0 98 4 L94 20 Q88 34 66 28 Q58 26 55 12 H45 Q42 26 34 28 Q12 34 6 20 Z"
+                />
+                <path
+                  stroke="#b295ff"
+                  strokeWidth="3"
+                  d="M15 17l10-10m43 10 10-10"
+                />
+              </svg>
+            ) : look === "popcorn" ? (
+              <Popcorn />
+            ) : (
+              <Crown />
+            )}
+            {look === "gold" && <Trophy />}
+          </div>
           <label>
             {record ? "New personal best!" : "Best · " + p.best + "/30"}
           </label>
@@ -879,19 +902,10 @@ function App() {
               {points}/{total}
             </b>
           </div>
-          <h2>
-            {
-              [
-                "Movie Beginner",
-                "Weekend Watcher",
-                "Cinema Lover",
-                "Movie Expert",
-                "Film Superstar",
-                "Cinema Legend",
-                "Ultimate Movie Champion",
-              ][points === 30 ? 6 : Math.max(0, Math.ceil(points / 5) - 1)]
-            }
-          </h2>
+          <div className="award">
+            <h2>{title}</h2>
+            <p>{tagline}</p>
+          </div>
           {stats(a)}
           <details>
             <summary>Round breakdown</summary>
@@ -922,27 +936,29 @@ function App() {
           <button className="primary" onClick={() => start()}>
             Play Again
           </button>
+          <div className="resultActions">
+            <button onClick={() => go("review")}>Review Movies</button>
+            <button
+              onClick={async () => {
+                try {
+                  if (navigator.share) return await navigator.share({ text });
+                } catch (e) {
+                  if ((e as Error).name === "AbortError") return;
+                }
+                try {
+                  await navigator.clipboard.writeText(text);
+                  say("Score copied!");
+                } catch {
+                  say(text);
+                }
+              }}
+            >
+              <Share2 />
+              Share Score
+            </button>
+          </div>
+          {message && <p role="status">{message}</p>}
           <button onClick={() => go("setup")}>Change Settings</button>
-          <button onClick={() => go("review")}>Review Movies</button>
-          <button
-            onClick={async () => {
-              try {
-                if (navigator.share) return await navigator.share({ text });
-              } catch (e) {
-                if ((e as Error).name === "AbortError") return;
-              }
-              try {
-                await navigator.clipboard.writeText(text);
-                say("Score copied!");
-              } catch {
-                say(text);
-              }
-            }}
-          >
-            <Share2 />
-            Share Score
-          </button>
-          {message}
           <button onClick={() => go("home")}>Back to Home</button>
         </section>
       );
